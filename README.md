@@ -114,6 +114,7 @@ All the options listed below are available in the lovelace editor, but configuri
 | `ignore_time`     | boolean                                               | `false`         | Option to ignore timestamps and treat timed calendar events as full-day events. |
 | `event_grouping`         | boolean                                             | `true`     | Only display the next event per pattern, otherwise all events during the selected time will be displayed.  |
 | `next_days`         | number                                              | 2           | How many times the card will look into the future to find the next event. |
+| `max_items`         | number                                              | Optional    | Limits the number of displayed events, e.g. `4` to always show the next 4 pickups for a stable dashboard layout. `0` or unset shows all of them. Applied after `event_grouping`, so with grouping enabled it limits the number of trash types shown. |
 | `day_style` | `default`, `counter`, `weekday` or `custom` | `default` | Determines how the event date is displayed. `default` shows the localized date, `counter` shows the number of days until the event starts or ends, `weekday` shows the weekday name, and `custom` combines Luxon formatting with supported placeholders such as `{{counter}}`. Today and Tomorrow always use their existing localized display. |
 | `day_style_format`      | string    |  `yyyy.MM.dd`   | only available for `day_style: custom`. Format string using Luxon format syntax. Supports defined placeholder `{{counter}}`. Unknown complete placeholders are displayed unchanged. Example: `day_style_format: "{{counter}} 'on' dd.MM.yyyy"` shows `in 2 days on 10.01.2025`   |
 | `card_style`            | `card`, `chip` or `icon` | `card`   | Switch between the events style `Standard card`, `Chip card` or a new `Icon` predefined layout. |
@@ -193,6 +194,7 @@ layout: vertical
 event_grouping: true
 drop_todayevents_from: '10:00:00'
 next_days: 300
+max_items: 4
 day_style: counter
 card_style: card
 color_mode: background

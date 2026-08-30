@@ -3,6 +3,7 @@ import { findActiveEvents } from './findActiveEvents';
 import { normaliseEvents } from './normaliseEvents';
 import { filterDuplicatedItems } from './filterDuplicatedItems';
 import { convertTimedEventsToAllDay } from './convertTimedEventsToAllDay';
+import { limitItems } from './limitItems';
 
 import type { Debugger } from './debugger';
 import type { HomeAssistant } from './ha';
@@ -82,9 +83,15 @@ const getCalendarData = async (
 
   debuggerInstance.log(`eventsToItems`, eventItems);
 
-  return !config.event_grouping ?
+  const groupedItems = !config.event_grouping ?
     eventItems :
     filterDuplicatedItems(eventItems);
+
+  const limitedItems = limitItems(groupedItems, config.max_items);
+
+  debuggerInstance.log(`limitItems`, limitedItems);
+
+  return limitedItems;
 };
 
 export {
