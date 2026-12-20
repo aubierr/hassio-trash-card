@@ -11,6 +11,8 @@ interface Config {
   filter_events: TrashCardConfig['filter_events'];
   // eslint-disable-next-line @typescript-eslint/naming-convention
   only_all_day_events: TrashCardConfig['only_all_day_events'];
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  match_description?: TrashCardConfig['match_description'];
 }
 
 interface Options {
@@ -29,7 +31,7 @@ const isMatchingAnyPatterns = (item: CalendarEvent, config: Config) => {
   const trashTypes = config.pattern.filter(pat => pat.type !== 'others');
   const patterns = trashTypes.filter(pattern => pattern.pattern !== undefined);
 
-  return patterns.length === 0 || patterns.some(pat => filterEventByPatterns(pat, item));
+  return patterns.length === 0 || patterns.some(pat => filterEventByPatterns(pat, item, Boolean(config.match_description)));
 };
 
 const isNotPastWholeDayEvent = (item: CalendarEvent, now: Date, dropAfter: boolean): boolean =>

@@ -136,6 +136,14 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       }
     },
     {
+      name: 'match_description',
+      label: customLocalize(`editor.form.match_description.title`),
+      helper: customLocalize(`editor.form.match_description.helper`),
+      selector: {
+        boolean: {}
+      }
+    },
+    {
       name: 'ignore_time',
       label: customLocalize(`editor.form.ignore_time.title`),
       helper: customLocalize(`editor.form.ignore_time.helper`),

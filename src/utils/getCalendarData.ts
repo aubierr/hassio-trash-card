@@ -66,7 +66,9 @@ const getCalendarData = async (
       // eslint-disable-next-line @typescript-eslint/naming-convention
       filter_events: config.filter_events,
       // eslint-disable-next-line @typescript-eslint/naming-convention
-      only_all_day_events: config.only_all_day_events
+      only_all_day_events: config.only_all_day_events,
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      match_description: config.match_description
     },
     dropAfter,
     now,
@@ -78,7 +80,8 @@ const getCalendarData = async (
 
   const eventItems = eventsToItems(activeEvents, {
     pattern: config.pattern!,
-    useSummary: Boolean(config.use_summary)
+    useSummary: Boolean(config.use_summary),
+    matchDescription: Boolean(config.match_description)
   });
 
   debuggerInstance.log(`eventsToItems`, eventItems);

@@ -47,6 +47,7 @@ interface TrashCardConfig {
   next_days?: number;
   max_events?: number;
   show_empty?: boolean;
+  match_description?: boolean;
   items_per_row?: number;
   filter_events?: boolean;
   full_size?: boolean;
@@ -90,6 +91,7 @@ const entityCardConfigStruct = assign(
     next_days: optional(integer()),
     max_events: optional(integer()),
     show_empty: optional(boolean()),
+    match_description: optional(boolean()),
     items_per_row: optional(integer()),
     refresh_rate: optional(integer()),
     drop_todayevents_from: optional(string()),

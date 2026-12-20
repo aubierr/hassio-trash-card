@@ -70,6 +70,10 @@
             "show_empty": {
                 "title": "Afficher si vide",
                 "helper": "Garde la carte visible avec un message quand aucune collecte n'est prévue, au lieu de la masquer."
+            },
+            "match_description": {
+                "title": "Chercher dans la description",
+                "helper": "Cherche aussi les motifs dans la description de l'événement. Un événement listant plusieurs types de collecte est affiché une fois par type trouvé."
             }
         },
         "card": {

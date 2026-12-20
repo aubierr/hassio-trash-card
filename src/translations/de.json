@@ -70,6 +70,10 @@
             "ignore_time": {
                 "title": "Uhrzeiten ignorieren",
                 "helper": "Ignoriert die Uhrzeiten und behandelt alle Ereignisse als Ganztagsereignisse."
+            },
+            "match_description": {
+                "title": "Muster in Beschreibung suchen",
+                "helper": "Sucht die Muster auch in der Beschreibung des Termins. Ein Termin mit mehreren Abfallarten wird für jede passende Art angezeigt."
             }
         },
         "card": {

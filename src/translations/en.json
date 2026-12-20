@@ -78,6 +78,10 @@
             "only_all_day_events": {
                 "title": "Only all-day events",
                 "helper": "If you only want to use all-day entries, please activate this option, otherwise all entries will be used."
+            },
+            "match_description": {
+                "title": "Match patterns in description",
+                "helper": "Also search the patterns in the event description. An event listing several pickup types is shown once per matching type."
             }
         },
         "card": {
