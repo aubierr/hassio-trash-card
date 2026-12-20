@@ -33,6 +33,9 @@ registerCustomCard({
   description: 'TrashCard - indicates what type of trash will be picked up next based on your calendar entries 🗑️'
 });
 
+// Retry a failed calendar request after one minute.
+const RETRY_RATE = 60 * 1_000;
+
 const configDefaults = {
   tap_action: {
     action: 'more-info'
@@ -79,7 +82,13 @@ export class TrashCard extends LitElement {
 
   protected element?: BaseContainerElement;
 
-  private lastChanged?: Date;
+  private lastFetch?: Date;
+
+  private lastFetchFailed = false;
+
+  private fetching = false;
+
+  private lastDropAfter?: boolean;
 
   public get hass (): HomeAssistant | undefined {
     // eslint-disable-next-line no-underscore-dangle
@@ -112,7 +121,7 @@ export class TrashCard extends LitElement {
   }
 
   protected fetchCurrentTrashData () {
-    if (!this.hass || !this.config || !this.debugger || !hasEntities(this.config.entities)) {
+    if (this.fetching || !this.hass || !this.config || !this.debugger || !hasEntities(this.config.entities)) {
       return;
     }
 
@@ -124,7 +133,14 @@ export class TrashCard extends LitElement {
     const dropAfter = isTodayAfter(new Date(), this.config.drop_todayevents_from ?? '10:00:00');
     const timezoneOffset = getTimeZoneOffset();
 
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
+    // Only one request at a time, and remember the attempt even if it fails:
+    // otherwise every hass update (several per second) starts a new request.
+    this.fetching = true;
+    this.lastFetch = new Date();
+    this.lastDropAfter = dropAfter;
+
+    const requestConfig = this.config;
+
     getCalendarData(
       this.hass,
       this.config.entities,
@@ -134,11 +150,47 @@ export class TrashCard extends LitElement {
       timezoneOffset
     ).
       then((data: CalendarItem[]) => {
+        this.lastFetchFailed = false;
         this.currentItems = data;
-        this.lastChanged = new Date();
       }).
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
-      catch(() => {});
+      catch(() => {
+        this.lastFetchFailed = true;
+
+        // Never keep showing pickups that are already over when the calendar can't be read.
+        const now = new Date();
+
+        this.currentItems = this.currentItems?.filter(item => item.date.end > now);
+      }).
+      finally(() => {
+        this.fetching = false;
+
+        // The configuration changed while loading: load again with the new one.
+        if (this.config !== requestConfig) {
+          this.fetchCurrentTrashData();
+        }
+      });
+  }
+
+  protected needsFetch (): boolean {
+    if (!this.lastFetch) {
+      return true;
+    }
+
+    const now = new Date();
+
+    // A new day changes what "today", "tomorrow" and the counters mean.
+    if (getDayFromDate(now) !== getDayFromDate(this.lastFetch)) {
+      return true;
+    }
+
+    // Today's all-day events must disappear once drop_todayevents_from is reached.
+    if (this.lastDropAfter !== isTodayAfter(now, this.config?.drop_todayevents_from ?? '10:00:00')) {
+      return true;
+    }
+
+    const retryAfter = this.lastFetchFailed ? Math.min(RETRY_RATE, this.getRefreshRate()) : this.getRefreshRate();
+
+    return now.getTime() - this.lastFetch.getTime() > retryAfter;
   }
 
   protected getRefreshRate (): number {
@@ -146,15 +198,13 @@ export class TrashCard extends LitElement {
   }
 
   protected shouldUpdate (changedProps: PropertyValues): boolean {
-    super.updated(changedProps);
-
     if (changedProps.has('currentItems')) {
       return true;
     }
 
     changedProps.delete('currentItems');
 
-    if (!this.lastChanged || changedProps.has('config') || Date.now() - this.lastChanged.getTime() > this.getRefreshRate()) {
+    if (changedProps.has('config') || this.needsFetch()) {
       this.fetchCurrentTrashData();
     }
 
