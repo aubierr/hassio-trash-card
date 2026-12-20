@@ -92,7 +92,6 @@
         "next_days": "Jövőbeli napok száma",
         "filter_events": "Események minta szerinti szűrése",
         "drop_todayevents_from": "Mikortól rejtsük el az egésznapos eseményeket",
-        "full_size": "Margó nélküli kártya",
         "use_summary": "Esemény összegzés a cimke helyett",
         "hide_time_range": "Rejtsd el az időt",
         "event_grouping": "Csak a következő eseményt jeleníti meg mintánként",

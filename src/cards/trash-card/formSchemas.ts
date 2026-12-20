@@ -71,11 +71,6 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
         {
           name: 'drop_todayevents_from',
           label: customLocalize(`editor.card.generic.drop_todayevents_from`),
-          default: {
-            hours: 11,
-            minutes: 0,
-            seconds: 0
-          },
           selector: {
             time: {
             }
@@ -245,7 +240,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
           [{
             name: 'event_grouping',
             label: customLocalize(`editor.card.generic.event_grouping`),
-            selector: { boolean: { default: true }}
+            selector: { boolean: {}}
           }] as HaFormSchema[] :
           [],
         ...currentValues.card_style === 'card' || currentValues.card_style === 'chip' ?
@@ -292,11 +287,6 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
         schema: [
 
           {
-            name: 'full_size',
-            label: customLocalize(`editor.card.generic.full_size`),
-            selector: { boolean: {}}
-          },
-          {
             name: 'items_per_row',
             label: localize(`ui.panel.lovelace.editor.card.grid.columns`),
             selector: { number: {
@@ -332,6 +322,12 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       []
   ];
 
+  const interactions: HaFormSchema[] = [ 'tap_action', 'hold_action', 'double_tap_action' ].map(name => ({
+    name,
+    label: localize(`ui.panel.lovelace.editor.card.generic.${name}`),
+    selector: { ui_action: {}}
+  }));
+
   const schema: HaFormSchema[] = [
     {
       name: 'entities',
@@ -355,6 +351,13 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       title: customLocalize('editor.form.tabs.appearance'),
       icon: 'mdi:palette',
       schema: appearance
+    },
+    {
+      type: 'expandable',
+      name: '',
+      title: localize('ui.panel.lovelace.editor.card.generic.interactions'),
+      icon: 'mdi:gesture-tap',
+      schema: interactions
     }
   ];
 

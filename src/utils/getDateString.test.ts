@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
-
 import setupCustomlocalize from '../localize';
 import { counterString } from './counterString';
 import { getDateString } from './getDateString';

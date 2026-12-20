@@ -1,7 +1,8 @@
-import { array, assign, boolean, integer, literal, object, optional, string, union } from 'superstruct';
+import { any, array, assign, boolean, integer, literal, object, optional, string, union } from 'superstruct';
 import { defaultConfigStruct } from '../../utils/form/defaultConfigStruct';
 
 import type { ItemSettings } from '../../utils/itemSettings';
+import type { ActionsConfig } from '../../utils/actionHandler';
 
 const LAYOUTS = [
   'default',
@@ -71,9 +72,12 @@ interface TrashCardConfig {
   layout: any;
   type: string;
   only_all_day_events?: boolean;
+  tap_action?: ActionsConfig['tap_action'];
+  hold_action?: ActionsConfig['hold_action'];
+  double_tap_action?: ActionsConfig['double_tap_action'];
 }
 
- type CardStyleConfig = Pick<TrashCardConfig, 'hide_time_range' | 'day_style' | 'day_style_format' | 'layout' | 'color_mode' | 'icon_size' | 'with_label'>;
+type CardStyleConfig = Pick<TrashCardConfig, 'hide_time_range' | 'day_style' | 'day_style_format' | 'layout' | 'color_mode' | 'icon_size' | 'with_label'>;
 
 const entityCardConfigStruct = assign(
   defaultConfigStruct,
@@ -105,6 +109,9 @@ const entityCardConfigStruct = assign(
     icon_size: optional(integer()),
     with_label: optional(boolean()),
     only_all_day_events: optional(boolean()),
+    tap_action: optional(any()),
+    hold_action: optional(any()),
+    double_tap_action: optional(any()),
     pattern: optional(array(
       object({
         color: optional(string()),

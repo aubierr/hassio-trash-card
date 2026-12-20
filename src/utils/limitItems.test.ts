@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { limitItems } from './limitItems';
 
 import type { CalendarItem } from './calendarItem';

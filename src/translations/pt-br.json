@@ -56,7 +56,6 @@
       },
       "generic": {
         "layout": "Layout",
-        "full_size": "Cartão sem margem",
         "icon_size": "Tamanho do ícone",
         "next_days": "Dias no futuro",
         "icon_color": "Cor do ícone",

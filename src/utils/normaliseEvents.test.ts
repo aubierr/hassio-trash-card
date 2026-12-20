@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import calendarEvents from '../../mocks/calendarData.json';
 import { normaliseEvents } from './normaliseEvents';
 

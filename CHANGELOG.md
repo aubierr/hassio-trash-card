@@ -5,6 +5,27 @@ Releases 1.3.0 to 2.4.7 of the original project are described in the
 Releases of this fork are listed below and in its
 [GitHub releases](https://github.com/aubierr/hassio-trash-card/releases).
 
+## Unreleased
+
+### Features
+
+* `tap_action`, `hold_action` and `double_tap_action`, also in a new **Interactions** section of the visual editor (upstream #584, #154)
+
+### Bug Fixes
+
+* the `debug` option showed nothing since upstream 2.4; the debug panel is back
+* an error was thrown on the first Home Assistant update, and display options waited for the next calendar request
+* the card picker preview used the first entity of any kind instead of a calendar
+* events matching no pattern had no icon or color when the pattern list has no `others` entry, and a configuration without `pattern` failed
+* configurations with actions could not be opened in the visual editor
+* mismatched closing tags in the chips, the editor and the debug panel, and an unclosed CSS rule in the chip style
+* `full_size`, which had no effect, is removed from the visual editor (still accepted in YAML)
+
+### Maintenance
+
+* calendars are fetched in parallel
+* ESLint 10 with maintained plugins (typescript-eslint 8, @stylistic, unicorn, import-x) replaces the unmaintained ESLint 8 configuration
+
 ## [2.5.0](https://github.com/aubierr/hassio-trash-card/releases/tag/2.5.0) (2026-12-20)
 
 Requires Home Assistant 2025.3 or newer.

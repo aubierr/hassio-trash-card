@@ -3,7 +3,7 @@ import { customElement } from 'lit/decorators.js';
 import { TRASH_CARD_NAME } from '../const';
 
 @customElement(`${TRASH_CARD_NAME}-title`)
-class Debug extends LitElement {
+class TrashCardTitle extends LitElement {
   // eslint-disable-next-line class-methods-use-this
   public render () {
     return html`
@@ -27,5 +27,5 @@ class Debug extends LitElement {
 }
 
 export {
-  Debug
+  TrashCardTitle
 };

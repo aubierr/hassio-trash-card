@@ -32,11 +32,10 @@ const getCalendarData = async (
   config: TrashCardConfig,
   timezoneOffset: string
 ) => {
-  const rawCalendarEvents: RawCalendarEvent[] = [];
-
-  for await (const calendar of calendars) {
-    rawCalendarEvents.push(...await fetchData(hass, calendar, { start, end }));
-  }
+  // The calendars are fetched in parallel; Promise.all keeps their order.
+  const rawCalendarEvents: RawCalendarEvent[] = (await Promise.all(
+    calendars.map(async calendar => await fetchData(hass, calendar, { start, end }))
+  )).flat();
 
   debuggerInstance.reset();
   debuggerInstance.log(`timezone`, timezoneOffset);
@@ -62,12 +61,9 @@ const getCalendarData = async (
 
   const activeEvents = findActiveEvents(normalisedEvents, {
     config: {
-      pattern: config.pattern!,
-      // eslint-disable-next-line @typescript-eslint/naming-convention
+      pattern: config.pattern ?? [],
       filter_events: config.filter_events,
-      // eslint-disable-next-line @typescript-eslint/naming-convention
       only_all_day_events: config.only_all_day_events,
-      // eslint-disable-next-line @typescript-eslint/naming-convention
       match_description: config.match_description
     },
     dropAfter,
@@ -79,7 +75,7 @@ const getCalendarData = async (
   debuggerInstance.log(`activeElements`, activeEvents);
 
   const eventItems = eventsToItems(activeEvents, {
-    pattern: config.pattern!,
+    pattern: config.pattern ?? [],
     useSummary: Boolean(config.use_summary),
     matchDescription: Boolean(config.match_description)
   });

@@ -33,11 +33,8 @@ declare global {
 }
 
 const configDefaults = {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   event_grouping: true,
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   drop_todayevents_from: '10:00:00',
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   next_days: 2,
   pattern: [
     {
@@ -66,7 +63,6 @@ const configDefaults = {
       type: 'others'
     }
   ],
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   day_style: 'default',
   day_style_format: 'yyyy.MM.dd',
   card_style: 'card',
@@ -182,7 +178,7 @@ class TrashCardEditor extends LitElement {
       return;
     }
 
-    const item = this.subElementEditorConfig.key!;
+    const item = this.subElementEditorConfig.index;
 
     const { value } = ev.detail;
 
@@ -207,7 +203,6 @@ class TrashCardEditor extends LitElement {
     this.subElementEditorConfig = ev.detail.subElementConfig;
   }
 
-  // eslint-disable-next-line class-methods-use-this
   protected createPatternItem (ev: CustomEvent): void {
     ev.stopPropagation();
     if (!this.config || !this.hass) {
@@ -282,8 +277,7 @@ class TrashCardEditor extends LitElement {
         <div class="content">
           ${this.renderFormPatternsEditor()}
         </div>
-      </ha-form-expandable>
-
+      </ha-expansion-panel>
     `;
   }
 

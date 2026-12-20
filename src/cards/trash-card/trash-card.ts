@@ -9,6 +9,7 @@ import { getCalendarData } from '../../utils/getCalendarData';
 import { getTimeZoneOffset } from '../../utils/getTimeZoneOffset';
 import { fireEvent } from '../../utils/fireEvent';
 import { hasEntities } from '../../utils/hasEntities';
+import { ActionHandler, hasAnyAction } from '../../utils/actionHandler';
 
 import './container';
 import './items/empty';
@@ -37,13 +38,6 @@ registerCustomCard({
 const RETRY_RATE = 60 * 1_000;
 
 const configDefaults = {
-  tap_action: {
-    action: 'more-info'
-  },
-  // eslint-disable-next-line @typescript-eslint/naming-convention
-  hold_action: {
-    action: 'more-info'
-  },
   with_label: true,
   debug: false
 };
@@ -59,24 +53,24 @@ export class TrashCard extends LitElement {
     return document.createElement(TRASH_CARD_EDITOR_NAME);
   }
 
-  public static async getStubConfig (hass: HomeAssistant): Promise<Partial<TrashCardConfig>> {
-    const entities = Object.keys(hass.states);
+  public static getStubConfig (hass: HomeAssistant): Partial<TrashCardConfig> {
+    const calendar = Object.keys(hass.states).find(entityId => entityId.startsWith('calendar.'));
 
     return {
       type: `custom:${TRASH_CARD_NAME}`,
-      entities: [ entities[0] ]
+      entities: calendar ? [ calendar ] : []
     };
   }
 
   @state() private config?: TrashCardConfig;
 
-  @property() private currentItems?: CalendarItem[];
+  @state() private currentItems?: CalendarItem[];
 
-  @property() private startDate: Date = new Date();
+  private startDate: Date = new Date();
 
-  @property() private endDate: Date = new Date();
+  private endDate: Date = new Date();
 
-  @property() private debugger?: Debugger;
+  private debugger?: Debugger;
 
   @property({ type: Boolean }) public preview = false;
 
@@ -89,6 +83,24 @@ export class TrashCard extends LitElement {
   private fetching = false;
 
   private lastDropAfter?: boolean;
+
+  private readonly actionHandler = new ActionHandler(this, () => this.config && {
+    // The more-info dialog opens the first calendar of the card.
+    entity: this.config.entities?.[0],
+    tap_action: this.config.tap_action,
+    hold_action: this.config.hold_action,
+    double_tap_action: this.config.double_tap_action
+  });
+
+  public connectedCallback (): void {
+    super.connectedCallback();
+    this.actionHandler.connect();
+  }
+
+  public disconnectedCallback (): void {
+    super.disconnectedCallback();
+    this.actionHandler.disconnect();
+  }
 
   public get hass (): HomeAssistant | undefined {
     // eslint-disable-next-line no-underscore-dangle
@@ -204,24 +216,20 @@ export class TrashCard extends LitElement {
       this.fetchCurrentTrashData();
     }
 
-    if (changedProps.has('preview')) {
+    // Display options apply at once, without waiting for the calendar.
+    if (changedProps.has('config') || changedProps.has('preview')) {
       return true;
     }
 
-    if (changedProps.has('hass') || changedProps.has('_hass')) {
-      const { language, themes } = changedProps.get('_hass');
+    if (changedProps.has('_hass')) {
+      const oldHass = changedProps.get('_hass') as HomeAssistant | undefined;
 
-      if (language !== this.hass?.language) {
-        return true;
-      }
-      if (themes.theme !== this.hass?.themes.theme) {
-        return true;
-      }
-      if (themes.darkMode !== this.hass?.themes.darkMode) {
-        return true;
-      }
-
-      return false;
+      // Only re-render for what the card displays: language, locale and theme.
+      return !oldHass ||
+        oldHass.language !== this.hass?.language ||
+        oldHass.locale !== this.hass.locale ||
+        oldHass.themes.theme !== this.hass.themes.theme ||
+        oldHass.themes.darkMode !== this.hass.themes.darkMode;
     }
 
     return false;
@@ -230,7 +238,7 @@ export class TrashCard extends LitElement {
   protected update (changedProps: PropertyValues) {
     super.update(changedProps);
 
-    if (!this.preview && !this.config!.show_empty && hasEntities(this.config!.entities) && (!this.currentItems || this.currentItems.length === 0)) {
+    if (!this.preview && !this.config!.show_empty && !this.config!.debug && hasEntities(this.config!.entities) && (!this.currentItems || this.currentItems.length === 0)) {
       this.style.display = 'none';
       this.toggleAttribute('hidden', true);
       fireEvent(this, 'card-visibility-changed', { value: false });
@@ -243,9 +251,30 @@ export class TrashCard extends LitElement {
     fireEvent(this, 'card-visibility-changed', { value: true });
   }
 
+  protected updated (changedProps: PropertyValues): void {
+    super.updated(changedProps);
+
+    if (changedProps.has('config') && this.config) {
+      const actionable = hasAnyAction(this.config);
+
+      this.toggleAttribute('actionable', actionable);
+      if (actionable) {
+        this.setAttribute('role', 'button');
+        this.tabIndex = 0;
+      } else {
+        this.removeAttribute('role');
+        this.removeAttribute('tabindex');
+      }
+    }
+  }
+
   public static readonly styles = css`
     :host {
       height: 100%;
+    }
+
+    :host([actionable]) {
+      cursor: pointer;
     }
   `;
 
@@ -254,26 +283,34 @@ export class TrashCard extends LitElement {
       return nothing;
     }
 
-    const cardStyle = this.config.card_style;
+    const debug = this.config.debug ?
+      html`<trash-card-debug-container .logs=${this.debugger?.getLogs()}></trash-card-debug-container>` :
+      nothing;
+
+    return html`${debug}${this.renderContainer()}`;
+  }
+
+  private renderContainer () {
+    const cardStyle = this.config!.card_style;
 
     if (cardStyle === 'chip') {
-      return html`<trash-card-chips-container 
-        .config=${this.config} 
-        .items=${this.currentItems} 
+      return html`<trash-card-chips-container
+        .config=${this.config}
+        .items=${this.currentItems}
         .hass=${this.hass}
       ></trash-card-chips-container>`;
     }
     if (cardStyle === 'icon') {
-      return html`<trash-card-icons-container 
-        .config=${this.config} 
-        .items=${this.currentItems} 
+      return html`<trash-card-icons-container
+        .config=${this.config}
+        .items=${this.currentItems}
         .hass=${this.hass}
       ></trash-card-icons-container>`;
     }
 
-    return html`<trash-card-cards-container 
-      .config=${this.config} 
-      .items=${this.currentItems} 
+    return html`<trash-card-cards-container
+      .config=${this.config}
+      .items=${this.currentItems}
       .hass=${this.hass}
     ></trash-card-cards-container>`;
   }

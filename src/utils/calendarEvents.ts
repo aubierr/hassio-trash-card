@@ -13,7 +13,6 @@ interface RawCalendarEvent {
   description: string | null;
   location: string | null;
   uid: string;
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   recurrence_id: string | null;
   rrule: string | null;
 }

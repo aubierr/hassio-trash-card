@@ -1,20 +1,17 @@
-/* eslint-disable no-underscore-dangle */
 /* eslint-disable @typescript-eslint/unbound-method */
-/* eslint-disable no-return-assign */
 import { guard } from 'lit/directives/guard.js';
 import setupCustomlocalize from '../../localize';
 import { css, html, LitElement, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property } from 'lit/decorators.js';
 import { fireEvent } from '../../utils/fireEvent';
 
 import type { TrashCardConfig } from './trash-card-config';
-import type { CSSResultGroup, PropertyValues } from 'lit';
+import type { CSSResultGroup } from 'lit';
 import type { ItemSettings } from '../../utils/itemSettings';
 import type { HomeAssistant } from '../../utils/ha';
 
 interface SubElementEditorConfig {
-  index?: number;
-  key?: string;
+  index: number;
   elementConfig?: ItemSettings;
 }
 
@@ -30,9 +27,7 @@ declare global {
       index: number;
     };
     // eslint-disable-next-line @typescript-eslint/naming-convention
-    'create-pattern-item': {
-      index: number;
-    };
+    'create-pattern-item': undefined;
   }
 }
 
@@ -40,39 +35,7 @@ declare global {
 class TrashCardPatternEditor extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
 
-  @state() protected pattern?: TrashCardConfig['pattern'];
-
-  @state() private attached = false;
-
-  public connectedCallback () {
-    super.connectedCallback();
-    this.attached = true;
-  }
-
-  public disconnectedCallback () {
-    super.disconnectedCallback();
-    this.attached = false;
-  }
-
-  protected updated (changedProps: PropertyValues): void {
-    super.updated(changedProps);
-
-    const attachedChanged = changedProps.has('attached');
-    const patternChanged = changedProps.has('pattern');
-
-    if (!patternChanged && !attachedChanged) {
-      return;
-    }
-
-    if (patternChanged) {
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      this.handleSettingsChanged();
-    }
-  }
-
-  private async handleSettingsChanged () {
-    await this.updateComplete;
-  }
+  @property({ attribute: false }) public pattern?: TrashCardConfig['pattern'];
 
   protected render () {
     if (!this.hass || !this.pattern) {
@@ -84,7 +47,6 @@ class TrashCardPatternEditor extends LitElement {
     return html`
       <div class="settings">
       ${guard([ this.pattern ],
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     () => this.pattern!.map((settingsConfig, index) =>
       html`
           <div class="setting">
@@ -127,33 +89,27 @@ class TrashCardPatternEditor extends LitElement {
     </div>`;
   }
 
-  private editItem (ev: CustomEvent): void {
-    const { index } = (ev.currentTarget as any);
+  private editItem (ev: Event): void {
+    const { index } = ev.currentTarget as HTMLElement & { index: number };
 
     fireEvent(this, 'edit-pattern-item', {
       subElementConfig: {
         index,
-        key: index,
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
         elementConfig: this.pattern![index]
       }
     });
   }
 
-  private deleteItem (ev: CustomEvent): void {
-    const { index } = (ev.currentTarget as any);
+  private deleteItem (ev: Event): void {
+    const { index } = ev.currentTarget as HTMLElement & { index: number };
 
     fireEvent(this, 'delete-pattern-item', {
       index
     });
   }
 
-  private createItem (ev: CustomEvent): void {
-    const { index } = (ev.currentTarget as any);
-
-    fireEvent(this, 'create-pattern-item', {
-      index
-    });
+  private createItem (): void {
+    fireEvent(this, 'create-pattern-item');
   }
 
   public static get styles (): CSSResultGroup {
@@ -176,7 +132,6 @@ class TrashCardPatternEditor extends LitElement {
 
         .setting .icon {
             padding-right: 8px;
-            cursor: move;
         }
 
         .setting .icon > * {
@@ -197,7 +152,7 @@ class TrashCardPatternEditor extends LitElement {
             flex-direction: column;
         }
 
-        .remove-icon,
+        .delete-icon,
         .edit-icon {
             --mdc-icon-button-size: 36px;
             color: var(--secondary-text-color);

@@ -13,7 +13,6 @@ class LogRow extends LitElement {
       return nothing;
     }
 
-    // eslint-disable-next-line prefer-destructuring
     const { message, data } = this.item;
 
     return html`
@@ -22,7 +21,7 @@ class LogRow extends LitElement {
           ${message}
         </div>
         <code>${JSON.stringify(data, undefined, 2)}</code>
-      </ha-form-expandable>`;
+      </ha-expansion-panel>`;
   }
 
   public static get styles () {

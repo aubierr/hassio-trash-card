@@ -7,8 +7,7 @@ import type { TrashCardConfig } from '../trash-card-config';
 import type { CalendarItem } from '../../../utils/calendarItem';
 import type { HomeAssistant } from '../../../utils/ha';
 
-// eslint-disable-next-line @typescript-eslint/ban-types
-class BaseItemElement<T = {}> extends LitElement {
+class BaseItemElement<T = unknown> extends LitElement {
   @state() protected readonly item?: CalendarItem & T;
 
   @state() protected readonly hass?: HomeAssistant;
@@ -21,7 +20,6 @@ class BaseItemElement<T = {}> extends LitElement {
     return getPicture(this.item!.picture, this.hass!);
   }
 
-  // eslint-disable-next-line class-methods-use-this
   protected renderPicture (pictureUrl: string) {
     return html`
     <hui-image

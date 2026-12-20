@@ -1,17 +1,17 @@
 import type { HTMLTemplateResult } from 'lit';
 import type { HassEntities } from 'home-assistant-js-websocket';
 
- // eslint-disable-next-line @typescript-eslint/consistent-type-imports
- type TranslationDict = typeof import('../translations/en.json');
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+type TranslationDict = typeof import('../translations/en.json');
 
 type FlattenObjectKeys<
   T extends Record<string, any>,
-  TKey extends keyof T = keyof T,
-> = TKey extends string
-  ? T[TKey] extends Record<string, unknown>
-    ? `${TKey}.${FlattenObjectKeys<T[TKey]>}`
-    : `${TKey}`
-  : never;
+  TKey extends keyof T = keyof T
+> = TKey extends string ?
+  T[TKey] extends Record<string, unknown> ?
+    `${TKey}.${FlattenObjectKeys<T[TKey]>}` :
+    `${TKey}` :
+  never;
 
 enum NumberFormat {
   language = 'language',
@@ -19,19 +19,19 @@ enum NumberFormat {
   comma_decimal = 'comma_decimal',
   decimal_comma = 'decimal_comma',
   space_comma = 'space_comma',
-  none = 'none',
+  none = 'none'
 }
 
 enum TimeFormat {
   language = 'language',
   system = 'system',
   am_pm = '12',
-  twenty_four = '24',
+  twenty_four = '24'
 }
 
 enum TimeZone {
   local = 'local',
-  server = 'server',
+  server = 'server'
 }
 
 enum DateFormat {
@@ -39,7 +39,7 @@ enum DateFormat {
   system = 'system',
   DMY = 'DMY',
   MDY = 'MDY',
-  YMD = 'YMD',
+  YMD = 'YMD'
 }
 
 enum FirstWeekday {
@@ -50,7 +50,7 @@ enum FirstWeekday {
   thursday = 'thursday',
   friday = 'friday',
   saturday = 'saturday',
-  sunday = 'sunday',
+  sunday = 'sunday'
 }
 
 type LocalizeKeys =
@@ -100,20 +100,20 @@ interface ThemeVars {
   [key: string]: string;
 }
 
- type Theme = ThemeVars & {
-   modes?: {
-     light?: ThemeVars;
-     dark?: ThemeVars;
-   };
- };
+type Theme = ThemeVars & {
+  modes?: {
+    light?: ThemeVars;
+    dark?: ThemeVars;
+  };
+};
 
- type LocalizeFunc<T extends string = LocalizeKeys> = (
-   key: T,
-   values?: Record<
-   string,
+type LocalizeFunc<T extends string = LocalizeKeys> = (
+  key: T,
+  values?: Record<
+    string,
    string | number | HTMLTemplateResult | null | undefined
-   >
- ) => string;
+  >
+) => string;
 
 interface HomeAssistant {
   states: HassEntities;

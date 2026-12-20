@@ -92,7 +92,6 @@
                 "next_days": "Tage in der Zukunft",
                 "filter_events": "Ereignisse nach Vorlagen filtern",
                 "drop_todayevents_from": "Ab wieviel Uhr Ganztages Ereignis ausblenden",
-                "full_size": "Karte ohne Seitenrand",
                 "use_summary": "Ereignisbezeichnung anstelle des Lables verwenden",
                 "hide_time_range": "Uhrzeit ausblenden",
                 "event_grouping": "Nur das nächste Ereignis je Vorlage anzeigen",

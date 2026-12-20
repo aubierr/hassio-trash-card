@@ -92,7 +92,6 @@
                 "next_days": "Dage frem i tiden",
                 "filter_events": "Filtrer begivenheder efter mønstre",
                 "drop_todayevents_from": "Fra hvilken tid skal heldags begivenhed skjules",
-                "full_size": "Kort uden margen",
                 "use_summary": "Begivenhedssammendrag i stedet for etiket",
                 "hide_time_range": "Skjul tid",
                 "event_grouping": "Vis kun næste begivenhed pr. mønster",

@@ -5,7 +5,7 @@ import { counterString } from './counterString';
 import { DateTime } from 'luxon';
 
 import type { TrashCardConfig } from '../cards/trash-card/trash-card-config';
-import type { HomeAssistant } from './ha';
+import type { HomeAssistant, LocalizeFunc } from './ha';
 import type { CalendarItem } from './calendarItem';
 
 const format = (date: Date, dateStyleFormat: string, language: string) =>
@@ -59,23 +59,23 @@ const formatWithPlaceholders = (
   );
 };
 
-const getTimeString = (customLocalize, offset: string, day?: string, startTime?: string, endTime?: string, excludeTime?: boolean) => {
+const getTimeString = (customLocalize: LocalizeFunc, offset: string, day = '', startTime = '', endTime = '', excludeTime = false) => {
   if (offset === 'today' || offset === 'tomorrow') {
     const key = `card.trash.${offset}${startTime && !excludeTime ? '_from_till' : ''}`;
 
-    return `${customLocalize(`${key}`).replace('<START>', startTime ?? '').replace('<END>', endTime ?? '')}`;
+    return customLocalize(key as Parameters<LocalizeFunc>[0]).replace('<START>', startTime).replace('<END>', endTime);
   }
 
   const key = `card.trash.day${startTime && !excludeTime ? '_from_till' : ''}`;
 
-  return customLocalize(`${key}`).replace('<DAY>', day).replace('<START>', startTime ?? '').replace('<END>', endTime ?? '');
+  return customLocalize(key as Parameters<LocalizeFunc>[0]).replace('<DAY>', day).replace('<START>', startTime).replace('<END>', endTime);
 };
 
 const getDateString = (
   item: CalendarItem,
   excludeTime?: boolean,
   dayStyle?: TrashCardConfig['day_style'],
-  dayStyleFormat?: TrashCardConfig['day_style_format'],
+  dayStyleFormat: TrashCardConfig['day_style_format'] = 'yyyy.MM.dd',
   hass?: HomeAssistant
 ): string => {
   if (!hass) {
@@ -136,7 +136,7 @@ const getDateString = (
       day: 'numeric'
     }) :
     (() => {
-      const customDateFormat = dayStyleFormat ?? 'yyyy.MM.dd';
+      const customDateFormat = dayStyleFormat;
 
       const dateForCustomFormat =
         customDateFormat.includes('{{') &&

@@ -1,17 +1,18 @@
 import type { LitElement } from 'lit';
 
 interface ColorUiSelector {
-  // eslint-disable-next-line @typescript-eslint/ban-types
-  ui_color: {};
+  ui_color: Record<string, never>;
+}
+
+interface UiActionSelector {
+  ui_action: Record<string, unknown>;
 }
 
 interface BooleanSelector {
-  // eslint-disable-next-line @typescript-eslint/ban-types
-  boolean: {};
+  boolean: Record<string, never>;
 }
 interface TimeSelector {
-  // eslint-disable-next-line @typescript-eslint/ban-types
-  time: {};
+  time: Record<string, never>;
 }
 interface NumberSelector {
   number: {
@@ -67,13 +68,14 @@ interface EntitySelector {
 }
 
 type Selector =
-  EntitySelector |
-  StringSelector |
-  TimeSelector |
-  NumberSelector |
-  SelectSelector |
-  BooleanSelector |
-  ColorUiSelector;
+  EntitySelector
+  | StringSelector
+  | TimeSelector
+  | NumberSelector
+  | SelectSelector
+  | BooleanSelector
+  | ColorUiSelector
+  | UiActionSelector;
 
 interface HaDurationData {
   hours?: number;
@@ -82,7 +84,7 @@ interface HaDurationData {
   milliseconds?: number;
 }
 
- type HaFormSchema =
+type HaFormSchema =
     | HaFormConstantSchema
     | HaFormStringSchema
     | HaFormIntegerSchema
@@ -107,7 +109,6 @@ interface HaFormBaseSchema {
     suffix?: string;
 
     // This value will be set initially when form is loaded
-    // eslint-disable-next-line @typescript-eslint/naming-convention
     suggested_value?: HaFormData;
   };
   label?: string;
@@ -117,7 +118,6 @@ interface HaFormBaseSchema {
 interface HaFormGridSchema extends HaFormBaseSchema {
   type: 'grid';
   name: string;
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   column_min_width?: string;
   schema: HaFormSchema[];
 }
@@ -177,9 +177,9 @@ interface HaFormTimeSchema extends HaFormBaseSchema {
   type: 'positive_time_period_dict';
 }
 
- type HaFormDataContainer = Record<string, HaFormData>;
+type HaFormDataContainer = Record<string, HaFormData>;
 
- type HaFormData =
+type HaFormData =
     | HaFormStringData
     | HaFormIntegerData
     | HaFormFloatData
@@ -188,13 +188,13 @@ interface HaFormTimeSchema extends HaFormBaseSchema {
     | HaFormMultiSelectData
     | HaFormTimeData;
 
- type HaFormStringData = string;
- type HaFormIntegerData = number;
- type HaFormFloatData = number;
- type HaFormBooleanData = boolean;
- type HaFormSelectData = string;
- type HaFormMultiSelectData = string[];
- type HaFormTimeData = HaDurationData;
+type HaFormStringData = string;
+type HaFormIntegerData = number;
+type HaFormFloatData = number;
+type HaFormBooleanData = boolean;
+type HaFormSelectData = string;
+type HaFormMultiSelectData = string[];
+type HaFormTimeData = HaDurationData;
 
 interface HaFormElement extends LitElement {
   schema: HaFormSchema | HaFormSchema[];

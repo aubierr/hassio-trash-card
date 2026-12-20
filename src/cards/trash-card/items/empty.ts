@@ -7,7 +7,7 @@ import { hasEntities } from '../../../utils/hasEntities';
 import { defaultHaCardStyle } from '../../../utils/defaultHaCardStyle';
 
 @customElement(`${TRASH_CARD_NAME}-item-empty`)
-class ItemCard extends BaseItemElement {
+class ItemEmpty extends BaseItemElement {
   public render () {
     if (!this.hass || !this.config) {
       return nothing;
@@ -76,5 +76,5 @@ class ItemCard extends BaseItemElement {
 }
 
 export {
-  ItemCard
+  ItemEmpty
 };

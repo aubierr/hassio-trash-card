@@ -37,7 +37,7 @@ class Chips extends LitElement implements BaseContainerElement {
     }
 
     if (!this.items || this.items.length === 0) {
-      return html`<trash-card-item-empty .config=${this.config} .hass=${this.hass}/>`;
+      return html`<trash-card-item-empty .config=${this.config} .hass=${this.hass}></trash-card-item-empty>`;
     }
 
     const cssClasses = {
@@ -59,8 +59,7 @@ class Chips extends LitElement implements BaseContainerElement {
             .item=${item}
             .config=${this.config}
             .hass=${this.hass}
-          >
-          </trash-card-item-card>
+          ></trash-card-item-chip>
         `)}
     </div>
   `;
