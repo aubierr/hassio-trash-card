@@ -27,6 +27,7 @@ const languages: Record<string, unknown> = {
   fr,
   hu,
   it,
+  lt,
   lv,
   nb,
   nl,
