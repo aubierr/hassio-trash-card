@@ -247,13 +247,11 @@ export class TrashCard extends LitElement {
     fireEvent(this, 'card-visibility-changed', { value: true });
   }
 
-  public static get styles () {
-    return css`
-      :host {
-        height: 100%;
-      }
-    `;
-  }
+  public static readonly styles = css`
+    :host {
+      height: 100%;
+    }
+  `;
 
   protected render () {
     if (!this.config || !this.hass) {
