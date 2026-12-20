@@ -1,21 +1,11 @@
 import babel from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
-import ignore from './rollup-plugins/rollup-ignore-plugin.js';
 import json from '@rollup/plugin-json';
+import license from 'rollup-plugin-license';
 import nodeResolve from '@rollup/plugin-node-resolve';
 import serve from 'rollup-plugin-serve';
 import terser from '@rollup/plugin-terser';
 import typescript from '@rollup/plugin-typescript';
-
-const IGNORED_FILES = [
-  '@material/mwc-notched-outline/mwc-notched-outline.js',
-  '@material/mwc-ripple/mwc-ripple.js',
-  '@material/mwc-list/mwc-list.js',
-  '@material/mwc-list/mwc-list-item.js',
-  '@material/mwc-menu/mwc-menu.js',
-  '@material/mwc-menu/mwc-menu-surface.js',
-  '@material/mwc-icon/mwc-icon.js'
-];
 
 // eslint-disable-next-line no-process-env
 const dev = process.env.ROLLUP_WATCH;
@@ -30,10 +20,26 @@ const serveOptions = {
   }
 };
 
+// Keeps the licenses of the bundled third-party packages in dist/trashcard.js,
+// which is the only file HACS distributes. Added after terser so it is not stripped.
+const licenseBanner = license({
+  banner: {
+    commentStyle: 'ignored',
+    content: [
+      '<%= pkg.name %> <%= pkg.version %>',
+      'Licensed under the <%= pkg.license %> license, see LICENSE and NOTICE.',
+      '',
+      'This file bundles the following third-party packages:',
+      '<% _.forEach(dependencies, function (dependency) { %>',
+      '------------------------------------------------------------------------',
+      '<%= dependency.name %> <%= dependency.version %> (<%= dependency.license %>)',
+      '<%= dependency.licenseText %>',
+      '<% }) %>'
+    ].join('\n')
+  }
+});
+
 const plugins = [
-  ignore({
-    files: IGNORED_FILES.map(file => require.resolve(file))
-  }),
   typescript({
     declaration: false,
     exclude: [ '**/*.test.ts' ]
@@ -53,7 +59,7 @@ const plugins = [
   ],
     babelHelpers: 'bundled'
   }),
-  ...dev ? [ serve(serveOptions) ] : [ terser() ]
+  ...dev ? [ serve(serveOptions) ] : [ terser(), licenseBanner ]
 ];
 
 export default [

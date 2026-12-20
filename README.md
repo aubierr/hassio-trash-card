@@ -9,6 +9,9 @@
 ![downloads][downloads-badge]
 ![Build][build-badge]
 
+> [!NOTE]
+> This is a fork of [idaho/hassio-trash-card](https://github.com/idaho/hassio-trash-card) by Florian Triebel, with modifications (see the git history and [NOTICE](NOTICE)). It is distributed under the same [Apache-2.0 license](LICENSE).
+
 <a href="https://www.buymeacoffee.com/idaho" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/white_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
 
 ---
