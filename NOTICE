@@ -1,0 +1,12 @@
+TrashCard
+Copyright Florian Triebel (idaho) and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository is a fork of https://github.com/idaho/hassio-trash-card.
+It contains modifications made by aubierr; the changes are recorded in the
+git history of this repository.
+
+The distributed file dist/trashcard.js bundles third-party packages; their
+names, versions and full license texts are reproduced in the comment at the
+top of that file.

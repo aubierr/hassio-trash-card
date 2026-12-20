@@ -1,6 +1,7 @@
 import babel from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import json from '@rollup/plugin-json';
+import license from 'rollup-plugin-license';
 import nodeResolve from '@rollup/plugin-node-resolve';
 import serve from 'rollup-plugin-serve';
 import terser from '@rollup/plugin-terser';
@@ -18,6 +19,25 @@ const serveOptions = {
     'Access-Control-Allow-Origin': '*'
   }
 };
+
+// Keeps the licenses of the bundled third-party packages in dist/trashcard.js,
+// which is the only file HACS distributes. Added after terser so it is not stripped.
+const licenseBanner = license({
+  banner: {
+    commentStyle: 'ignored',
+    content: [
+      '<%= pkg.name %> <%= pkg.version %>',
+      'Licensed under the <%= pkg.license %> license, see LICENSE and NOTICE.',
+      '',
+      'This file bundles the following third-party packages:',
+      '<% _.forEach(dependencies, function (dependency) { %>',
+      '------------------------------------------------------------------------',
+      '<%= dependency.name %> <%= dependency.version %> (<%= dependency.license %>)',
+      '<%= dependency.licenseText %>',
+      '<% }) %>'
+    ].join('\n')
+  }
+});
 
 const plugins = [
   typescript({
@@ -39,7 +59,7 @@ const plugins = [
   ],
     babelHelpers: 'bundled'
   }),
-  ...dev ? [ serve(serveOptions) ] : [ terser() ]
+  ...dev ? [ serve(serveOptions) ] : [ terser(), licenseBanner ]
 ];
 
 export default [
