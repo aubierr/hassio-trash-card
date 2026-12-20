@@ -98,10 +98,6 @@ export class TrashCard extends LitElement {
   public set hass (hass: HomeAssistant) {
     // eslint-disable-next-line no-underscore-dangle
     this._hass = hass;
-    this.shadowRoot?.querySelectorAll('div > *').forEach((element: unknown) => {
-      // eslint-disable-next-line no-param-reassign
-      (element as BaseContainerElement).setHass(hass);
-    });
   }
 
   public setConfig (config: TrashCardConfig): void {
