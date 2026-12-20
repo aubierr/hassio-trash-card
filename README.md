@@ -2,17 +2,14 @@
 
 [![GitHub Release][releases-shield]][releases]
 [![License][license-shield]](LICENSE)
-[![hacs_badge](https://img.shields.io/badge/HACS-DEFAULT-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-
-![Project Maintenance][maintenance-shield]
+[![HACS Custom][hacs-shield]][hacs-custom]
+[![Build][build-badge]][actions]
 [![GitHub Activity][commits-shield]][commits]
-![downloads][downloads-badge]
-![Build][build-badge]
 
 > [!NOTE]
 > This is a fork of [idaho/hassio-trash-card](https://github.com/idaho/hassio-trash-card) by Florian Triebel, with modifications (see the git history and [NOTICE](NOTICE)). It is distributed under the same [Apache-2.0 license](LICENSE).
-
-<a href="https://www.buymeacoffee.com/idaho" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/white_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
+>
+> Compared to the original 2.4.7 it adds `max_events`, `show_empty`, `ignore_time`, `match_description`, the `{{counter}}` date placeholder, Catalan and Lithuanian, complete translations, and fixes for memory/request growth, stale pickups and the `drop_todayevents_from` time.
 
 ---
 <img width="510" alt="new-overview" src="https://github.com/idaho/hassio-trash-card/assets/664101/8adeaf6a-f236-4972-805d-e173c3aa554b">
@@ -21,71 +18,70 @@
 
 ### Never forget garbage collection day again!
 
-TrashCard is a custom Home Assistant card that displays the your current and upcoming trash collection schedule. 
-It uses events contained within the local calendar integration to display the information.
+TrashCard is a custom Home Assistant card that displays your current and upcoming trash collection schedule.
+It reads the events of one or more [calendar](https://www.home-assistant.io/integrations/calendar/) entities, such as the Local Calendar, a CalDAV/ICS calendar or a waste collection integration.
 
 **Features**
-- Colors, icons and text for residual, organic, paper waste and recycling events.
-- Colors and icons for all custom events.
-- A filter for events.
+- Colors, icons, labels or pictures for residual, organic, paper, recycling and any custom waste type.
+- Three styles: cards, chips and icons.
+- Dates as a full date, a countdown (`in 2 days`), a weekday or your own format.
+- Filtering by name, location, all-day events or event description, and limiting the number of entries.
+- Visual editor, and 17 languages: Catalan, Czech, Danish, Dutch, English, French, German, Hungarian, Italian, Latvian, Lithuanian, Norwegian (Bokmål), Polish, Portuguese (Brazil), Slovak, Slovenian, Swedish. Dates follow the Home Assistant language.
 
-## Pre-Requirements
+## Requirements
 
-TrashCard requires:
-- The [Home Assistant calendar integration](https://www.home-assistant.io/integrations/#calendar).
-
-Once you have both of these installed, you can install TashCard either:
-- Through HACS.
-- Manually.
+- Home Assistant **2025.3** or newer.
+- At least one calendar entity containing the collection events.
 
 ## Installation
 
-### HACS
+### HACS (custom repository)
 
-TrashCard is available in [HACS][hacs] (Home Assistant Community Store).
+This fork is not part of the HACS default list, so add it as a custom repository:
 
-1.	Install HACS if you haven’t already.
-2.	Open HACS in Home Assistant.
-3.	Go to the "Frontend" section.
-4.	Click the "+" icon.
-5.	Search for "TrashCard".
+1. Open HACS in Home Assistant.
+2. Open the menu (⋮) in the top right corner and choose **Custom repositories**.
+3. Enter `https://github.com/aubierr/hassio-trash-card`, select the type **Dashboard** and click **Add**.
+4. Search for "TrashCard", open it and click **Download**.
+5. Reload your browser.
+
+If the original TrashCard is already installed through HACS, remove it first so that only one `trashcard.js` resource is loaded.
 
 ### Manual
 
-1. Download the latest [latest release][release-url] of `trashcard.js` from the GitHub repository.
-2. Add `trashcard.js` into your config/www folder.
+1. Download `trashcard.js` from the [latest release][releases].
+2. Copy `trashcard.js` into your `config/www` folder.
 
 You must then add a reference to `trashcard.js` in your Dashboard. There are two methods for doing this:
 
-**Using the UI:** 
+**Using the UI:**
 
 - _Settings_ → _Dashboards_ → _More Options icon_ → _Resources_ → _Add Resource_ → Set _Url_ as `/local/trashcard.js` → Set _Resource type_ as `JavaScript Module`.
-  
-**Note:** If you do not see the Resources menu, you will need to enable _Advanced Mode_ in your _User Profile_
+
+**Note:** If you do not see the Resources menu, you will need to enable _Advanced Mode_ in your _User Profile_.
 
 **Using YAML:**
 
-Add following code to the `lovelace` section in configuration.yaml:
+Add the following code to the `lovelace` section in `configuration.yaml`:
 
-
-      ```yaml
-      resources:
-        - url: /local/trashcard.js
-          type: module
-      ```
+```yaml
+resources:
+  - url: /local/trashcard.js
+    type: module
+```
 
 ## Usage
 
 ### Create events in your calendar
-In order for TrashCard to display information, your garbage collection schedule needs to be added in the local calendar.
-Creating a dedicated “Garbage collection” calendar for this purpose is a good way to keep things organised.
+In order for TrashCard to display information, your garbage collection schedule needs to be in a calendar.
+Creating a dedicated "Garbage collection" calendar for this purpose is a good way to keep things organised.
 
 ![image](https://github.com/user-attachments/assets/576d7446-c759-494b-996e-e60afd9210c7)
 
-**Note:**
-- By default, events should be set to "Full day". If `ignore_time` is enabled, events containing timestamps are treated as full-day events.
-- The event name (in the “summary” field) must be the same name as the type of collection event.
-- Up to five different types of collection events are supported (Garbage, recycling, organic waste etc.).
+**Notes:**
+- All-day events work best. Events with a start and end time are shown with their time range (hide it with `hide_time_range`), or can be treated as all-day events with `ignore_time`.
+- An event is matched to a [pattern](#pattern) when its title (the "summary") contains the pattern text. With `match_description`, the description is searched too.
+- Any number of collection types is supported: use `custom` for every type beyond the predefined ones.
 - Repeating events are supported.
 
 ## Configuration
@@ -93,40 +89,50 @@ Creating a dedicated “Garbage collection” calendar for this purpose is a goo
 The TrashCard cards can be configured using the Dashboard UI editor.
 
 ### Add a new card
-1.	In the Dashboard UI, select "Edit Dashboard" in top right corner.
-2.	Click the "+Add Card" button.
-3.	Find the Custom: TrashCard card in the list.
-4.	Set the entity to the calendar that contains the collection events.
-5.	Configure the display settings of the card using the options.
+1. In the Dashboard UI, select "Edit Dashboard" in the top right corner.
+2. Click the "+ Add Card" button.
+3. Find the Custom: TrashCard card in the list.
+4. Set the entity to the calendar that contains the collection events.
+5. Configure the display settings of the card using the options.
 
-All the options listed below are available in the lovelace editor, but configuring via `yaml` is supported too.
+All the options listed below are available in the dashboard editor, but configuring via `yaml` is supported too.
 
-| Name                | Type                                                | Default     | Description                                                                         |
-| :------------------ | :-------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------- |
-| `entities`            | array of strings                                              | Required    | The calendar(s) containing the collection events.                        |
-| `layout`            | string                                              | Optional    | Layout of the card. Vertical, horizontal and default layouts are supported.           |
-| `fill_container`    | boolean                                             | `false`     | Fill container or not. Useful when card is in a grid, vertical or horizontal layout. |
-| `filter_events`     | boolean                                             | `false`     | Filter and display events from the calendar by names (if at least one is defined). |
-| `full_size`         | boolean                                             | `false`     | Show the card without the default card margins. |
-| `drop_todayevents_from`         | time                                             | `10:00:00`     | From what time to hide all-day event (Format `hh:mm:ss`). |
-| `use_summary`         | boolean                                             | `false`     | Shows the event summary instead of matched label. |
-| `hide_time_range`         | boolean                                             | `false`     | Option to hide the time on events that aren't full day events. |
-| `ignore_time`     | boolean                                               | `false`         | Option to ignore timestamps and treat timed calendar events as full-day events. |
-| `match_description`     | boolean                                               | `false`         | Also look for the patterns in the event description, e.g. for calendars that list several pickup types in one event ("Pickup types: Garbage, Glass"). An event can then show up as several items. |
-| `event_grouping`         | boolean                                             | `true`     | Only display the next event per pattern, otherwise all events during the selected time will be displayed.  |
-| `next_days`         | number                                              | 2           | How many times the card will look into the future to find the next event. |
-| `max_events`         | number                                              | Optional    | Limits the number of displayed events, e.g. `4` to always show the next 4 pickups for a stable dashboard layout. `0` or unset shows all of them. Applied after `event_grouping`, so with grouping enabled it limits the number of trash types shown. |
-| `show_empty`         | boolean                                             | `false`     | Keep the card visible with a "no pickup" placeholder when there is no event, instead of hiding it. Useful to keep a stable dashboard layout. |
-| `day_style` | `default`, `counter`, `weekday` or `custom` | `default` | Determines how the event date is displayed. `default` shows the localized date, `counter` shows the number of days until the event starts or ends, `weekday` shows the weekday name, and `custom` combines Luxon formatting with supported placeholders such as `{{counter}}`. Today and Tomorrow always use their existing localized display. |
-| `day_style_format`      | string    |  `yyyy.MM.dd`   | only available for `day_style: custom`. Format string using Luxon format syntax. Supports defined placeholder `{{counter}}`. Unknown complete placeholders are displayed unchanged. Example: `day_style_format: "{{counter}} 'on' dd.MM.yyyy"` shows `in 2 days on 10.01.2025`   |
-| `card_style`            | `card`, `chip` or `icon` | `card`   | Switch between the events style `Standard card`, `Chip card` or a new `Icon` predefined layout. |
-| `alignment_style`            | `left`, `center`, `right` or `space` | `left`   | Switch between alignments on `Chip card` card_style. |
-| `color_mode`            | `background` or `icon` | `background`   | Select whether the color settings should be applied to the background or to the icon. |
-| `refresh_rate`            | integer | 60   | Check for changes in the calendar every x minutes. By default it will check every 60 minutes. Values can be set from 5 to 1440. |
-| `debug`            | boolean | `false`   | Option to enable debug mode to help fixing bugs ;) . |
-| `icon_size`            | integer | 40 | Size of the icons in px if you choose `card_style` as `icon` . |
-| `with_label`            | boolean | `true` | Option to display the label in the card or chip style. |
-| `pattern`          | array of [Pattern](#pattern)                               | Required    | Pattern to detect the kind of trash and how to display it.|
+#### Events
+
+| Name                    | Type             | Default    | Description |
+| :---------------------- | :--------------- | :--------- | :---------- |
+| `entities`              | array of strings | Required   | The calendar(s) containing the collection events. |
+| `pattern`               | array of [Pattern](#pattern) | Required | Patterns to detect the kind of trash and how to display it. |
+| `next_days`             | number           | `2`        | How many days the card looks into the future to find the next events. |
+| `event_grouping`        | boolean          | `false`    | Only display the next event per pattern, otherwise all events during the selected time are displayed. Cards created with the editor start with `true`. |
+| `max_events`            | number           | Optional   | Limits the number of displayed events, e.g. `4` to always show the next 4 pickups for a stable dashboard layout. `0` or unset shows all of them. Applied after `event_grouping`, so with grouping enabled it limits the number of trash types shown. |
+| `filter_events`         | boolean          | `false`    | Only display events that match one of the patterns (the `others` type is then never shown). |
+| `match_description`     | boolean          | `false`    | Also look for the patterns in the event description, e.g. for calendars that list several pickup types in one event ("Pickup types: Garbage, Glass"). An event can then show up as several items. |
+| `location`              | string           | Optional   | Only use events whose location contains this text. |
+| `only_all_day_events`   | boolean          | `false`    | Only use all-day events and ignore events with a time. |
+| `ignore_time`           | boolean          | `false`    | Treat events with a time as all-day events. |
+| `drop_todayevents_from` | time             | `10:00:00` | From what time today's all-day events are hidden (format `hh:mm:ss`). |
+| `refresh_rate`          | integer          | `60`       | Check for changes in the calendar every x minutes (5 to 1440). The card also reloads when the day changes and when `drop_todayevents_from` is reached. |
+
+#### Display
+
+| Name               | Type    | Default      | Description |
+| :----------------- | :------ | :----------- | :---------- |
+| `card_style`       | `card`, `chip` or `icon` | `card` | Display the events as standard cards, chips or the predefined icon layout. |
+| `layout`           | `default`, `horizontal` or `vertical` | `default` | Layout of each card (`card` style). |
+| `items_per_row`    | number  | `1`          | Number of cards per row (`card` style). |
+| `alignment_style`  | `left`, `center`, `right` or `space` | `left` | Alignment of the chips (`chip` style). |
+| `icon_size`        | integer | `40`         | Size of the icons in px (`icon` style). |
+| `color_mode`       | `background` or `icon` | `background` | Whether the pattern color is applied to the background or to the icon. |
+| `with_label`       | boolean | `true`       | Display the label next to the date (`card` and `chip` styles). |
+| `use_summary`      | boolean | `false`      | Show the event title instead of the pattern label. |
+| `day_style`        | `default`, `counter`, `weekday` or `custom` | `default` | How the date is displayed. `default` shows the localized date, `counter` shows the number of days until the event starts or ends, `weekday` shows the weekday name, and `custom` uses `day_style_format`. Today and Tomorrow always use their localized text. |
+| `day_style_format` | string  | `yyyy.MM.dd` | Only for `day_style: custom`. [Luxon format](https://moment.github.io/luxon/#/formatting?id=table-of-tokens) with the optional `{{counter}}` placeholder, see [Custom date formats](#custom-date-formats). |
+| `hide_time_range`  | boolean | `false`      | Hide the time of events that aren't all-day events. |
+| `show_empty`       | boolean | `false`      | Keep the card visible with a "no pickup" placeholder when there is no event, instead of hiding it. Useful to keep a stable dashboard layout. |
+| `debug`            | boolean | `false`      | Show debug information to help fixing bugs. |
+
+In a sections dashboard, the `card` style fills the height you give the card in the layout tab.
 
 #### Custom date formats
 
@@ -139,11 +145,10 @@ day_style_format: "{{counter}} 'on' dd.MM.yyyy"
 Example output:
 ```text
 in 2 days on 10.01.2025
-````
+```
 
 A weekday can be included with the Luxon `cccc` token:
 ```yaml
-
 day_style: custom
 day_style_format: "{{counter}} (cccc)"
 ```
@@ -151,27 +156,19 @@ Example output:
 ```text
 in 2 days (Friday)
 ```
-Unknown complete placeholders remain visible and unchanged. For example, `{{not_supported}} dd.MM.yyyy` is rendered with `{{not_supported}}` intact. Events scheduled for Today or Tomorrow use their existing localized display instead of the custom composite format.
+Unknown complete placeholders remain visible and unchanged. For example, `{{not_supported}} dd.MM.yyyy` is rendered with `{{not_supported}}` intact. Events scheduled for Today or Tomorrow use their localized text instead of the custom format.
 
 #### Pattern
 
-
-
-| Name                | Type                                                | Default     | Description                                                                         |
-| :------------------ | :-------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------- |
-| `type`             | `organic`, `paper`, `recycle`, `waste`, `others`, `custom`        | Required    | Label which should be shown.  |
-| `label`             | string       | Required    | The label that will be displayed.  |
-| `icon`              | string       | Required    | The icon that will be displayed.  |
-| `color`             | string       | Required    | The background color of the card. |
-| `pattern`           | string       | Required    | Pattern used to detect and display an event type. (Is tested against the calendar entry title). |
-| `picture`           | string       | Optional    | Picture URL do display an image instead of an icon. |
-
-#### Other type trash configuration
-
-| Name                | Type                                                | Default     | Description                                                                         |
-| :------------------ | :-------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------- |
-| `icon`              | string                                              | Required    | The icon that will be displayed.  |
-| `color`             | string                                              | Required    | The background color of the card. |
+| Name            | Type    | Default  | Description |
+| :-------------- | :------ | :------- | :---------- |
+| `type`          | `organic`, `paper`, `recycle`, `waste`, `others` or `custom` | Required | Kind of trash. Use `custom` as often as needed for additional types. `others` is used for events that match no pattern. |
+| `label`         | string  | Optional | The label that will be displayed. |
+| `icon`          | string  | Optional | The icon that will be displayed, e.g. `mdi:recycle`. |
+| `color`         | string  | Optional | The color of the card or icon: `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `light-grey`, `grey`, `dark-grey`, `blue-grey`, `black`, `white`, `primary`, `accent` or `disabled`. |
+| `pattern`       | string  | Optional | Text searched in the event title (case-insensitive) to detect this type. Not used for `others`. |
+| `pattern_exact` | boolean | `false`  | The event title must be exactly the pattern (case-insensitive) instead of containing it. |
+| `picture`       | string  | Optional | Picture URL to display an image instead of the icon, e.g. `/local/bins/paper.png` for a file in `config/www/bins`. |
 
 ---
 
@@ -185,7 +182,6 @@ _The red and yellow bins are collected every fortnight on Thursdays. The red and
 ### Output of the configuration above, using a custom picture instead of an icon
 ![image](https://github.com/user-attachments/assets/3edb54f2-7232-4d20-8b48-bc947e7abddc)
 
-
 ### Example YAML configuration
 
 ```yaml
@@ -197,6 +193,7 @@ event_grouping: true
 drop_todayevents_from: '10:00:00'
 next_days: 300
 max_events: 4
+show_empty: true
 day_style: counter
 card_style: card
 color_mode: background
@@ -237,6 +234,32 @@ pattern:
     pattern: elektro
 ```
 
+### Example: one calendar event listing several types
+
+Some integrations, such as ReCollect Waste, create a single event per pickup day and list the types in its description (`Pickup types: Garbage, Glass Recycle`). With `match_description`, each matching pattern becomes its own item:
+
+```yaml
+type: custom:trash-card
+entities:
+  - calendar.recollect_waste
+match_description: true
+event_grouping: true
+pattern:
+  - label: Garbage
+    pattern: garbage
+    icon: mdi:trash-can
+    color: dark-grey
+    type: waste
+  - label: Glass
+    pattern: glass
+    icon: mdi:bottle-wine
+    color: green
+    type: recycle
+  - icon: mdi:dump-truck
+    color: purple
+    type: others
+```
+
 ## Icons and Layouts
 
 ### Layout: icons
@@ -251,26 +274,34 @@ pattern:
 ### Using pictures instead of icons
 <img width="1032" alt="with-image" src="https://github.com/idaho/hassio-trash-card/assets/664101/212537e0-65d3-4c2c-a25c-9431d7ff04b9">
 
+## Troubleshooting
 
+- **The card is not shown:** without events in the next `next_days` days the card hides itself. Increase `next_days` or enable `show_empty`.
+- **Wrong or missing events:** enable `debug: true` and look at the debug data shown in the card; include it when you report a bug.
+- **Colors are ignored:** some themes override the card colors; try the default theme to check.
+
+## Development
+
+```bash
+npm ci
+npm run build   # dist/trashcard.js
+npm run qa      # lint + tests
+npm start       # rebuild on change and serve dist/ on port 5200
+```
+
+## Credits
+
+TrashCard was created by [Florian Triebel (idaho)](https://github.com/idaho) and its contributors. If you like the card, you can support the original author:
+
+<a href="https://www.buymeacoffee.com/idaho" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/white_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
 
 <!-- Badges -->
-
-
-[commits-shield]: https://img.shields.io/github/commit-activity/y/idaho/hassio-trash-card.svg?style=for-the-badge
-[commits]: https://github.com/idaho/hassio-trash-card/commits/main
-[license-shield]: https://img.shields.io/github/license/idaho/hassio-trash-card.svg?style=for-the-badge
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2024.svg?style=for-the-badge
-[releases-shield]: https://img.shields.io/github/release/idaho/hassio-trash-card.svg?style=for-the-badge
-[releases]: https://github.com/idaho/hassio-trash-card/releases
-[downloads-badge]: https://img.shields.io/github/downloads/idaho/hassio-trash-card/total?style=for-the-badge
-[build-badge]: https://img.shields.io/github/actions/workflow/status/idaho/hassio-trash-card/build.yml?label=Build&style=for-the-badge
-
-
-
-
-<!-- References -->
-[home-assistant]: https://www.home-assistant.io/
-[home-assitant-theme-docs]: https://www.home-assistant.io/integrations/frontend/#defining-themes
-[hacs]: https://hacs.xyz
-[ui-lovelace-minimalist]: https://ui-lovelace-minimalist.github.io/UI/
-[release-url]: https://github.com/idaho/hassio-trash-card/releases
+[releases-shield]: https://img.shields.io/github/release/aubierr/hassio-trash-card.svg?style=for-the-badge
+[releases]: https://github.com/aubierr/hassio-trash-card/releases
+[license-shield]: https://img.shields.io/github/license/aubierr/hassio-trash-card.svg?style=for-the-badge
+[hacs-shield]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge
+[hacs-custom]: https://hacs.xyz/docs/faq/custom_repositories/
+[build-badge]: https://img.shields.io/github/actions/workflow/status/aubierr/hassio-trash-card/build.yml?label=Build&style=for-the-badge
+[actions]: https://github.com/aubierr/hassio-trash-card/actions
+[commits-shield]: https://img.shields.io/github/commit-activity/y/aubierr/hassio-trash-card.svg?style=for-the-badge
+[commits]: https://github.com/aubierr/hassio-trash-card/commits/main

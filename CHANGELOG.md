@@ -1,3 +1,38 @@
+# Changelog
+
+Releases 1.3.0 to 2.4.7 of the original project are described in the
+[upstream release notes](https://github.com/idaho/hassio-trash-card/releases).
+Releases of this fork are listed below and in its
+[GitHub releases](https://github.com/aubierr/hassio-trash-card/releases).
+
+## 2.5.0 (unreleased)
+
+Requires Home Assistant 2025.3 or newer.
+
+### Features
+
+* `max_events` option to limit the number of displayed entries (upstream #588)
+* `show_empty` option to keep the card visible with a placeholder when there is no pickup (upstream #594, #550)
+* `match_description` option to also search the patterns in the event description (upstream #587)
+* `ignore_time` option to treat timed events as all-day events (upstream #590)
+* `{{counter}}` placeholder in custom date formats (upstream #589)
+* Catalan (upstream #597) and Lithuanian (upstream #565) translations; every language now has all texts
+
+### Bug Fixes
+
+* stop sending a calendar request on every Home Assistant update when the calendar fails, a cause of growing memory use and browser crashes (upstream #484, #483)
+* reload at day change and when `drop_todayevents_from` is reached, and never keep showing finished pickups (upstream #592, #571)
+* `drop_todayevents_from` compared minutes wrongly (10:15 counted as after 10:30)
+* default custom date format rendered `10.00.YYYY` instead of `yyyy.MM.dd`
+* the card style fills the height given in a sections dashboard (upstream #596)
+* capitalised Today/Tomorrow in English (upstream #591)
+* replace `mwc-button`, removed from Home Assistant, in the pattern editor
+
+### Maintenance
+
+* dependencies and build tools updated (lit 3.3, luxon 3.7, rollup 5, TypeScript 5.9, jest 30); Node 22 or newer for development
+* license metadata aligned with Apache-2.0, third-party licenses kept in `trashcard.js`, `NOTICE` added
+
 ## [1.2.2](https://github.com/idaho/hassio-trash-card/compare/1.2.1...1.2.2) (2023-12-15)
 
 
