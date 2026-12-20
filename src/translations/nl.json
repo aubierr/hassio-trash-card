@@ -92,7 +92,6 @@
                 "next_days": "Aantal dagen vooruit kijken",
                 "filter_events": "Filter kalenderactiviteiten op patronen",
                 "drop_todayevents_from": "Tijdstip om afvalinzameling voor die dag te verbergen",
-                "full_size": "Kaart zonder marge",
                 "use_summary": "Gebruik de samenvatting van de kalenderactiviteit i.p.v. de label",
                 "hide_time_range": "Verberg tijd",
                 "event_grouping": "Toon per patroon alleen de eerstvolgende afvalinzameling",

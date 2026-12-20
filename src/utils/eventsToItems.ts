@@ -13,6 +13,13 @@ interface Options {
 
 type Pattern = Options['pattern'][number];
 
+// Look of the events that match no pattern when the configuration has no `others` entry.
+const DEFAULT_OTHERS: Pattern = {
+  type: 'others',
+  icon: 'mdi:dump-truck',
+  color: 'purple'
+};
+
 const getLabel = (event: CalendarEvent, settings: ItemSettings, useSummary: boolean): string => {
   if (useSummary && event.content.summary) {
     return event.content.summary;
@@ -45,7 +52,9 @@ const eventToItem = (event: CalendarEvent | undefined, { pattern, useSummary, ma
     return possibleTypes.map(pat => getData(event, pat, useSummary));
   }
 
-  return [ getData(event, { ...pattern.find(pat => pat.type === 'others')!, idx: 0 }, useSummary) ];
+  const others = pattern.find(pat => pat.type === 'others') ?? DEFAULT_OTHERS;
+
+  return [ getData(event, { ...others, idx: 0 }, useSummary) ];
 };
 
 const eventsToItems = (events: CalendarEvent[], options: Options): CalendarItem[] => {

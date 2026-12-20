@@ -92,7 +92,6 @@
                 "next_days": "Ilość dni do przodu",
                 "filter_events": "Filtruj zdarzenia według wzorca",
                 "drop_todayevents_from": "Od której godziny ukryć wydarzenie całodniowe",
-                "full_size": "Karta bez marginesu",
                 "use_summary": "Podsumowanie zamiast oznaczenia",
                 "hide_time_range": "Ukryj czas",
                 "event_grouping": "Wyświetla tylko następne zdarzenie dla wzorca",

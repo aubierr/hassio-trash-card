@@ -92,7 +92,6 @@
                 "next_days": "Dagar fram i tiden",
                 "filter_events": "Filtrera händelser efter mönster",
                 "drop_todayevents_from": "Från vilken tid ska heldagshändelser gömmas",
-                "full_size": "Kort uan marginal",
                 "use_summary": "Summering istället för etikett",
                 "hide_time_range": "Göm tid",
                 "event_grouping": "Visa endast nästa händelse för mönster",

@@ -92,7 +92,6 @@
                 "next_days": "Dies en el futur",
                 "filter_events": "Filtra els esdeveniments per patrons",
                 "drop_todayevents_from": "A partir de quina hora amagar els esdeveniments de tot el dia",
-                "full_size": "Targeta sense marges",
                 "use_summary": "Resum de l'esdeveniment en lloc de l'etiqueta",
                 "hide_time_range": "Amaga l'hora",
                 "event_grouping": "Mostra només el proper esdeveniment per patró",

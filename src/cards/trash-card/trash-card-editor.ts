@@ -178,7 +178,7 @@ class TrashCardEditor extends LitElement {
       return;
     }
 
-    const item = this.subElementEditorConfig.key!;
+    const item = this.subElementEditorConfig.index;
 
     const { value } = ev.detail;
 
@@ -277,8 +277,7 @@ class TrashCardEditor extends LitElement {
         <div class="content">
           ${this.renderFormPatternsEditor()}
         </div>
-      </ha-form-expandable>
-
+      </ha-expansion-panel>
     `;
   }
 

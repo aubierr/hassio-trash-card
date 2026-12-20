@@ -61,7 +61,7 @@ const getCalendarData = async (
 
   const activeEvents = findActiveEvents(normalisedEvents, {
     config: {
-      pattern: config.pattern!,
+      pattern: config.pattern ?? [],
       filter_events: config.filter_events,
       only_all_day_events: config.only_all_day_events,
       match_description: config.match_description
@@ -75,7 +75,7 @@ const getCalendarData = async (
   debuggerInstance.log(`activeElements`, activeEvents);
 
   const eventItems = eventsToItems(activeEvents, {
-    pattern: config.pattern!,
+    pattern: config.pattern ?? [],
     useSummary: Boolean(config.use_summary),
     matchDescription: Boolean(config.match_description)
   });

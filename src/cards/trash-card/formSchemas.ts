@@ -71,11 +71,6 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
         {
           name: 'drop_todayevents_from',
           label: customLocalize(`editor.card.generic.drop_todayevents_from`),
-          default: {
-            hours: 11,
-            minutes: 0,
-            seconds: 0
-          },
           selector: {
             time: {
             }
@@ -291,11 +286,6 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
         name: '',
         schema: [
 
-          {
-            name: 'full_size',
-            label: customLocalize(`editor.card.generic.full_size`),
-            selector: { boolean: {}}
-          },
           {
             name: 'items_per_row',
             label: localize(`ui.panel.lovelace.editor.card.grid.columns`),

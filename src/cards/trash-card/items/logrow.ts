@@ -21,7 +21,7 @@ class LogRow extends LitElement {
           ${message}
         </div>
         <code>${JSON.stringify(data, undefined, 2)}</code>
-      </ha-form-expandable>`;
+      </ha-expansion-panel>`;
   }
 
   public static get styles () {

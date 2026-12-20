@@ -70,7 +70,8 @@ class ItemChip extends BaseItemElement {
       css`
         img[slot="icon"] {
           object-fit: contain;
-        `
+        }
+      `
     ];
   }
 }

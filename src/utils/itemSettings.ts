@@ -5,7 +5,7 @@ interface ItemSettings {
   pattern_exact?: boolean;
   icon?: string;
   type: 'custom' | 'organic' | 'paper' | 'recycle' | 'waste' | 'others';
-  picutre?: string;
+  picture?: string;
 }
 
 export type {
