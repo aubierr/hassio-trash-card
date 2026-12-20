@@ -120,10 +120,10 @@ class TrashCardPatternEditor extends LitElement {
             </ha-icon-button>
           </div>`))}
 
-        <mwc-button
+        <ha-button
           @click=${this.createItem}
           class="gui-mode-button"
-        >${customLocalize('editor.card.trash.pattern.create')}</mwc-button>
+        >${customLocalize('editor.card.trash.pattern.create')}</ha-button>
     </div>`;
   }
 

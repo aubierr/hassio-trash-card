@@ -121,7 +121,6 @@
   "overrides": [
     {
       "files": [
-        "./rollup-plugins/*.js",
         "./rollup.config.mjs"
       ],
       "parserOptions": {

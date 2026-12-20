@@ -1,21 +1,10 @@
 import babel from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
-import ignore from './rollup-plugins/rollup-ignore-plugin.js';
 import json from '@rollup/plugin-json';
 import nodeResolve from '@rollup/plugin-node-resolve';
 import serve from 'rollup-plugin-serve';
 import terser from '@rollup/plugin-terser';
 import typescript from '@rollup/plugin-typescript';
-
-const IGNORED_FILES = [
-  '@material/mwc-notched-outline/mwc-notched-outline.js',
-  '@material/mwc-ripple/mwc-ripple.js',
-  '@material/mwc-list/mwc-list.js',
-  '@material/mwc-list/mwc-list-item.js',
-  '@material/mwc-menu/mwc-menu.js',
-  '@material/mwc-menu/mwc-menu-surface.js',
-  '@material/mwc-icon/mwc-icon.js'
-];
 
 // eslint-disable-next-line no-process-env
 const dev = process.env.ROLLUP_WATCH;
@@ -31,9 +20,6 @@ const serveOptions = {
 };
 
 const plugins = [
-  ignore({
-    files: IGNORED_FILES.map(file => require.resolve(file))
-  }),
   typescript({
     declaration: false,
     exclude: [ '**/*.test.ts' ]
