@@ -102,7 +102,9 @@
     }
   },
   "card": {
-    "not_found": "Elementas nerastas",
+    "not_found": {
+      "title": "Elementas nerastas"
+    },
     "trash": {
       "today": "šiandien",
       "tomorrow": "rytoj",
