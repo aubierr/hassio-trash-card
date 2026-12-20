@@ -8,6 +8,7 @@ import type { TrashCardConfig } from '../cards/trash-card/trash-card-config';
 interface Options {
   pattern: Required<TrashCardConfig>['pattern'];
   useSummary: boolean;
+  matchDescription?: boolean;
 }
 
 type Pattern = Options['pattern'][number];
@@ -28,7 +29,7 @@ const getData = (event: CalendarEvent, pattern: Pattern & { idx: number }, useSu
   type: pattern.type === 'custom' ? `custom-${pattern.idx}` : pattern.type
 });
 
-const eventToItem = (event: CalendarEvent | undefined, { pattern, useSummary }: Options): CalendarItem[] => {
+const eventToItem = (event: CalendarEvent | undefined, { pattern, useSummary, matchDescription }: Options): CalendarItem[] => {
   if (!event || !('summary' in event.content)) {
     return [];
   }
@@ -38,7 +39,7 @@ const eventToItem = (event: CalendarEvent | undefined, { pattern, useSummary }: 
       ...pat,
       idx
     })).
-    filter(pat => filterEventByPatterns(pat, event));
+    filter(pat => filterEventByPatterns(pat, event, matchDescription));
 
   if (possibleTypes.length > 0) {
     return possibleTypes.map(pat => getData(event, pat, useSummary));

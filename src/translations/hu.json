@@ -28,13 +28,13 @@
         }
       },
       "alignment_style": {
-          "title": "Kiegyenlítés",
-          "values": {
-              "left": "balra",
-              "center": "központosított",
-              "right": "jobbra",
-              "space": "spaced"
-          }
+        "title": "Kiegyenlítés",
+        "values": {
+          "left": "balra",
+          "center": "központosított",
+          "right": "jobbra",
+          "space": "spaced"
+        }
       },
       "color_mode": {
         "title": "Alkalmazza a színt",
@@ -58,6 +58,30 @@
       "refresh_rate": {
         "title": "Aktualizálási időintervallum",
         "helper": "A naptár változásainak ellenőrzése x percenként."
+      },
+      "max_events": {
+        "title": "Bejegyzések maximális száma",
+        "helper": "Korlátozza a megjelenített események számát, pl. 4 esetén mindig a következő 4 elszállítás látszik. 0 vagy üres esetén mind megjelenik."
+      },
+      "show_empty": {
+        "title": "Megjelenítés, ha üres",
+        "helper": "A kártya üzenettel látható marad, ha nincs elszállítás, ahelyett hogy elrejtődne."
+      },
+      "ignore_time": {
+        "title": "Időpontok figyelmen kívül hagyása",
+        "helper": "Figyelmen kívül hagyja az időpontokat, és minden eseményt egész napos eseményként kezel."
+      },
+      "match_description": {
+        "title": "Keresés a leírásban",
+        "helper": "A mintákat az esemény leírásában is keresi. A több hulladéktípust tartalmazó esemény minden talált típusnál egyszer jelenik meg."
+      },
+      "location": {
+        "title": "Helyszín",
+        "helper": "Az eseményeket a megadott helyszín szerint szűri. Ha nincs megadva, mindet használja."
+      },
+      "only_all_day_events": {
+        "title": "Csak egész napos események",
+        "helper": "Kapcsold be, ha csak egész napos eseményeket szeretnél használni, különben minden esemény számít."
       }
     },
     "card": {
@@ -95,14 +119,19 @@
             "icon": "Ikon",
             "pattern": "Felismerési minta",
             "picture_url": "Kép URL címe",
-            "picture_url_description": "Ha egy kép URL címe van megadva, akkor az ikon helyett a megfelelő kép jelenik meg. Helyezzen el egy képet a `/config/www` mappában, és használja a `/local/[fájlnév]`"
+            "picture_url_description": "Ha egy kép URL címe van megadva, akkor az ikon helyett a megfelelő kép jelenik meg. Helyezzen el egy képet a `/config/www` mappában, és használja a `/local/[fájlnév]`",
+            "pattern_exact": "Pontos minta használata",
+            "pattern_exact_description": "A mintának pontosan egyeznie kell a naptáresemény címével. A kis- és nagybetűk nem számítanak."
           }
         }
       }
     }
   },
   "card": {
-    "not_found": "Entitás nem található",
+    "not_found": {
+      "title": "Nincs kiválasztott entitás",
+      "description": "Válassz legalább egy naptár entitást, hogy a TrashCard működjön."
+    },
     "trash": {
       "today": "ma",
       "tomorrow": "holnap",
@@ -113,7 +142,16 @@
       "daysleft": "<DAYS> napon belül",
       "daysleft_more": "<DAYS> napon belül",
       "daysleft_from_till": "<DAYS> napon belül\n<START> és <END> között",
-      "daysleft_more_from_till": "<DAY> napon belül\n<START> és <END> között"
+      "daysleft_more_from_till": "<DAYS> napon belül\n<START> és <END> között",
+      "daysleftend": "<DAYS> nap múlva ér véget",
+      "daysleftend_more": "<DAYS> nap múlva ér véget",
+      "daysleftend_till": "<DAYS> nap múlva ér véget\n<END>-kor",
+      "daysleftend_more_till": "<DAYS> nap múlva ér véget\n<END>-kor"
+    },
+    "empty": {
+      "description": "Nem található esemény. Ez az üzenet csak szerkesztés közben látható.",
+      "no_events_one": "Ma és holnap nincs elszállítás",
+      "no_events": "A következő <DAYS> napban nincs elszállítás"
     }
   }
 }

@@ -58,6 +58,30 @@
             "refresh_rate": {
                 "title": "Opdateringsinterval",
                 "helper": "Tjek ændringer i kalenderen hvert x minut"
+            },
+            "max_events": {
+                "title": "Maksimalt antal elementer",
+                "helper": "Begrænser antallet af viste begivenheder, f.eks. 4 for altid at vise de næste 4 tømninger. 0 eller tom viser alle."
+            },
+            "show_empty": {
+                "title": "Vis når tom",
+                "helper": "Holder kortet synligt med en besked, når der ikke er nogen tømning, i stedet for at skjule det."
+            },
+            "ignore_time": {
+                "title": "Ignorer tidspunkter",
+                "helper": "Ignorerer alle tidspunkter og behandler hver begivenhed som en heldagsbegivenhed."
+            },
+            "match_description": {
+                "title": "Søg i beskrivelsen",
+                "helper": "Søger også efter mønstrene i begivenhedens beskrivelse. En begivenhed med flere affaldstyper vises én gang pr. fundet type."
+            },
+            "location": {
+                "title": "Sted",
+                "helper": "Filtrer begivenheder efter det angivne sted. Uden sted bruges alle."
+            },
+            "only_all_day_events": {
+                "title": "Kun heldagsbegivenheder",
+                "helper": "Aktivér for kun at bruge heldagsbegivenheder, ellers bruges alle begivenheder."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Ikon",
                         "pattern": "Detektions mønster",
                         "picture_url": "Billede-URL",
-                        "picture_url_description": "Hvis en billed-URL er angivet, vises det tilsvarende billede i stedet for ikonet. Placer et billede i mappen `/config/www` og brug `/local/[filnavn]`."
+                        "picture_url_description": "Hvis en billed-URL er angivet, vises det tilsvarende billede i stedet for ikonet. Placer et billede i mappen `/config/www` og brug `/local/[filnavn]`.",
+                        "pattern_exact": "Brug eksakt mønster",
+                        "pattern_exact_description": "Mønsteret skal være identisk med titlen på kalenderbegivenheden. Der skelnes ikke mellem store og små bogstaver."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entitet ikke fundet",
+        "not_found": {
+            "title": "Ingen entiteter valgt",
+            "description": "Vælg mindst én kalenderentitet, for at TrashCard kan fungere."
+        },
         "trash": {
             "today": "i dag",
             "tomorrow": "i morgen",
@@ -118,6 +147,11 @@
             "daysleftend_more": "slutter om <DAYS> dage",
             "daysleftend_till": "slutter om <DAYS> dag\nkl <END>",
             "daysleftend_more_till": "slutter om <DAYS> dage\nkl <END>"
+        },
+        "empty": {
+            "description": "Der blev ikke fundet nogen begivenheder. Denne besked vises kun under redigering.",
+            "no_events_one": "Ingen tømning i dag eller i morgen",
+            "no_events": "Ingen tømning de næste <DAYS> dage"
         }
     }
 }

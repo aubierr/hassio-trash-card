@@ -11,7 +11,8 @@
                 "values": {
                     "default": "Dato",
                     "counter": "dager til",
-                    "custom": "Brukerdefineret datoformat"
+                    "custom": "Brukerdefineret datoformat",
+                    "weekday": "Ukedag"
                 }
             },
             "day_style_format": {
@@ -48,6 +49,39 @@
             "refresh_rate": {
                 "title": "Opdateringsinterval",
                 "helper": "Sjekk endringer i kalenderen hvert x minut"
+            },
+            "max_events": {
+                "title": "Maksimalt antall oppføringer",
+                "helper": "Begrenser hvor mange hendelser som vises, f.eks. 4 for alltid å vise de 4 neste tømmingene. 0 eller tom viser alle."
+            },
+            "show_empty": {
+                "title": "Vis når tom",
+                "helper": "Holder kortet synlig med en melding når det ikke er noen tømming, i stedet for å skjule det."
+            },
+            "ignore_time": {
+                "title": "Ignorer klokkeslett",
+                "helper": "Ignorerer alle klokkeslett og behandler hver hendelse som en heldagshendelse."
+            },
+            "match_description": {
+                "title": "Søk i beskrivelsen",
+                "helper": "Søker også etter mønstrene i hendelsens beskrivelse. En hendelse med flere avfallstyper vises én gang per funnet type."
+            },
+            "location": {
+                "title": "Sted",
+                "helper": "Filtrer hendelser etter angitt sted. Uten sted brukes alle."
+            },
+            "only_all_day_events": {
+                "title": "Kun heldagshendelser",
+                "helper": "Aktiver for kun å bruke heldagshendelser, ellers brukes alle hendelser."
+            },
+            "alignment_style": {
+                "title": "Justering",
+                "values": {
+                    "left": "venstre",
+                    "center": "sentrert",
+                    "right": "høyre",
+                    "space": "jevnt fordelt"
+                }
             }
         },
         "card": {
@@ -85,14 +119,19 @@
                         "icon": "Ikon",
                         "pattern": "Detektions mønster",
                         "picture_url": "Link til bilde",
-                        "picture_url_description": "Hvis en URL er angitt vises det tilsvarende bilde i stedet for ikonet. Last opp bildet til `/config/www` og bruk `/local/[filnavn]`."
+                        "picture_url_description": "Hvis en URL er angitt vises det tilsvarende bilde i stedet for ikonet. Last opp bildet til `/config/www` og bruk `/local/[filnavn]`.",
+                        "pattern_exact": "Bruk eksakt mønster",
+                        "pattern_exact_description": "Mønsteret må være identisk med tittelen på kalenderhendelsen. Det skilles ikke mellom store og små bokstaver."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entitet ikke funnet",
+        "not_found": {
+            "title": "Ingen entiteter valgt",
+            "description": "Velg minst én kalenderentitet for at TrashCard skal fungere."
+        },
         "trash": {
             "today": "i dag",
             "tomorrow": "i morgen",
@@ -103,7 +142,16 @@
             "daysleft": "om <DAYS> dager",
             "daysleft_more": "om <DAYS> dager",
             "daysleft_from_till": "om <DAYS> dag\n <START> - <END>",
-            "daysleft_more_from_till": "om <DAYS> dage\n <START> - <END>"
+            "daysleft_more_from_till": "om <DAYS> dage\n <START> - <END>",
+            "daysleftend": "slutter om <DAYS> dag",
+            "daysleftend_more": "slutter om <DAYS> dager",
+            "daysleftend_till": "slutter om <DAYS> dag\nkl. <END>",
+            "daysleftend_more_till": "slutter om <DAYS> dager\nkl. <END>"
+        },
+        "empty": {
+            "description": "Ingen hendelser funnet. Denne meldingen vises bare under redigering.",
+            "no_events_one": "Ingen tømming i dag eller i morgen",
+            "no_events": "Ingen tømming de neste <DAYS> dagene"
         }
     }
 }

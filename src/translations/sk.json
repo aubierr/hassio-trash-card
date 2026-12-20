@@ -58,6 +58,30 @@
             "refresh_rate": {
                 "title": "Interval realizácie",
                 "helper": "Kontrola zmien v kalendári každých x minút."
+            },
+            "max_events": {
+                "title": "Maximálny počet položiek",
+                "helper": "Obmedzí počet zobrazených udalostí, napr. 4 na trvalé zobrazenie 4 najbližších vývozov. 0 alebo prázdne zobrazí všetko."
+            },
+            "show_empty": {
+                "title": "Zobraziť, keď je prázdna",
+                "helper": "Karta zostane viditeľná so správou, keď nie je žiadny vývoz, namiesto toho, aby sa skryla."
+            },
+            "ignore_time": {
+                "title": "Ignorovať časy",
+                "helper": "Ignoruje všetky časy a považuje každú udalosť za celodennú."
+            },
+            "match_description": {
+                "title": "Hľadať v popise",
+                "helper": "Hľadá vzory aj v popise udalosti. Udalosť s viacerými druhmi odpadu sa zobrazí raz pre každý nájdený druh."
+            },
+            "location": {
+                "title": "Miesto",
+                "helper": "Filtruje udalosti podľa zadaného miesta. Bez miesta sa použijú všetky."
+            },
+            "only_all_day_events": {
+                "title": "Iba celodenné udalosti",
+                "helper": "Zapnite, ak chcete používať iba celodenné udalosti, inak sa použijú všetky."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Ikona",
                         "pattern": "Vzor detekcie",
                         "picture_url": "URL obrázku",
-                        "picture_url_description": "Ak je zadaná adresa URL obrázka, namiesto ikony sa zobrazí príslušný obrázok. Umiestnite obrázok do priečinka `/config/www` a použite `/local/[meno súboru]`."
+                        "picture_url_description": "Ak je zadaná adresa URL obrázka, namiesto ikony sa zobrazí príslušný obrázok. Umiestnite obrázok do priečinka `/config/www` a použite `/local/[meno súboru]`.",
+                        "pattern_exact": "Použiť presný vzor",
+                        "pattern_exact_description": "Vzor musí byť zhodný s názvom udalosti v kalendári. Veľkosť písmen sa nerozlišuje."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entita sa nenašla",
+        "not_found": {
+            "title": "Nie sú vybrané žiadne entity",
+            "description": "Vyberte aspoň jednu entitu kalendára, aby TrashCard fungovala."
+        },
         "trash": {
             "today": "dnes",
             "tomorrow": "zajtra",
@@ -113,7 +142,16 @@
             "daysleft": "za <DAYS> dní",
             "daysleft_more": "za <DAYS> dní",
             "daysleft_from_till": "za <DAYS> dní\nmedzi <START> a <END>",
-            "daysleft_more_from_till": "za <DAYS> dní\nmedzi <START> a <END>"
+            "daysleft_more_from_till": "za <DAYS> dní\nmedzi <START> a <END>",
+            "daysleftend": "končí o <DAYS> deň",
+            "daysleftend_more": "končí o <DAYS> dní",
+            "daysleftend_till": "končí o <DAYS> deň\no <END>",
+            "daysleftend_more_till": "končí o <DAYS> dní\no <END>"
+        },
+        "empty": {
+            "description": "Neboli nájdené žiadne udalosti. Táto správa je viditeľná iba počas úprav.",
+            "no_events_one": "Dnes ani zajtra žiadny vývoz",
+            "no_events": "V najbližších <DAYS> dňoch žiadny vývoz"
         }
     }
 }

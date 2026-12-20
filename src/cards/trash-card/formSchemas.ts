@@ -94,6 +94,25 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
           }
         },
         {
+          name: 'max_events',
+          label: customLocalize(`editor.form.max_events.title`),
+          helper: customLocalize(`editor.form.max_events.helper`),
+          selector: {
+            number: {
+              min: 0,
+              max: 100,
+              step: 1,
+              mode: 'box'
+            }
+          }
+        },
+        {
+          name: 'show_empty',
+          label: customLocalize(`editor.form.show_empty.title`),
+          helper: customLocalize(`editor.form.show_empty.helper`),
+          selector: { boolean: {}}
+        },
+        {
           name: 'refresh_rate',
           label: customLocalize(`editor.form.refresh_rate.title`),
           helper: customLocalize(`editor.form.refresh_rate.helper`),
@@ -114,6 +133,22 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       helper: customLocalize(`editor.form.location.helper`),
       selector: {
         text: {}
+      }
+    },
+    {
+      name: 'match_description',
+      label: customLocalize(`editor.form.match_description.title`),
+      helper: customLocalize(`editor.form.match_description.helper`),
+      selector: {
+        boolean: {}
+      }
+    },
+    {
+      name: 'ignore_time',
+      label: customLocalize(`editor.form.ignore_time.title`),
+      helper: customLocalize(`editor.form.ignore_time.helper`),
+      selector: {
+        boolean: {}
       }
     },
     {

@@ -58,6 +58,30 @@
             "refresh_rate": {
                 "title": "Uppdateringsintervall",
                 "helper": "Kolla ändringar i kalendern var x minut"
+            },
+            "max_events": {
+                "title": "Maximalt antal poster",
+                "helper": "Begränsar hur många händelser som visas, t.ex. 4 för att alltid visa de 4 nästa tömningarna. 0 eller tomt visar alla."
+            },
+            "show_empty": {
+                "title": "Visa när tomt",
+                "helper": "Håller kortet synligt med ett meddelande när ingen tömning finns, i stället för att dölja det."
+            },
+            "ignore_time": {
+                "title": "Ignorera tider",
+                "helper": "Ignorerar alla tider och behandlar varje händelse som en heldagshändelse."
+            },
+            "match_description": {
+                "title": "Sök i beskrivningen",
+                "helper": "Söker även efter mönstren i händelsens beskrivning. En händelse med flera avfallstyper visas en gång per hittad typ."
+            },
+            "location": {
+                "title": "Plats",
+                "helper": "Filtrera händelser efter angiven plats. Utan plats används alla."
+            },
+            "only_all_day_events": {
+                "title": "Endast heldagshändelser",
+                "helper": "Aktivera för att endast använda heldagshändelser, annars används alla händelser."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Ikon",
                         "pattern": "Detektions mönster",
                         "picture_url": "Bild-URL",
-                        "picture_url_description": "Om en bild-URL är angivet, visas det bilden istället för ikonen. Placera en bild i mappen `/config/www` och använd `/local/[filnamn]`."
+                        "picture_url_description": "Om en bild-URL är angivet, visas det bilden istället för ikonen. Placera en bild i mappen `/config/www` och använd `/local/[filnamn]`.",
+                        "pattern_exact": "Använd exakt mönster",
+                        "pattern_exact_description": "Mönstret måste vara identiskt med kalenderhändelsens titel. Skiftläge ignoreras."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entiteten hittades inte",
+        "not_found": {
+            "title": "Inga entiteter valda",
+            "description": "Välj minst en kalenderentitet för att TrashCard ska fungera."
+        },
         "trash": {
             "today": "idag",
             "tomorrow": "imorgon",
@@ -117,6 +146,12 @@
             "daysleftend": "slutar om <DAYS> dag",
             "daysleftend_more": "slutar om <DAYS> dagar",
             "daysleftend_till": "slutar om <DAYS> dag\nkl <END>",
-            "daysleftend_more_till": "slutar om <DAYS> dagar\nkl <END>"        }
+            "daysleftend_more_till": "slutar om <DAYS> dagar\nkl <END>"
+        },
+        "empty": {
+            "description": "Inga händelser hittades. Detta meddelande visas endast vid redigering.",
+            "no_events_one": "Ingen tömning i dag eller i morgon",
+            "no_events": "Ingen tömning de närmaste <DAYS> dagarna"
+        }
     }
 }

@@ -17,7 +17,7 @@
             },
             "day_style_format": {
                 "title": "Aangepast datumformaat",
-                "helper":"Definieer je eigen datumnotatie. (dd = dag met voorloop 0, d = dag, MM = maand met voorloop 0, M = maand, yy = jaar kort, yyyy = jaar lang) Bijv. dd.MM.yyyy = 03.04.2024, waar d.M.yy = 3.4.24 zou resulteren."
+                "helper": "Definieer je eigen datumnotatie. (dd = dag met voorloop 0, d = dag, MM = maand met voorloop 0, M = maand, yy = jaar kort, yyyy = jaar lang) Bijv. dd.MM.yyyy = 03.04.2024, waar d.M.yy = 3.4.24 zou resulteren."
             },
             "card_style": {
                 "title": "Weergeven als",
@@ -58,6 +58,30 @@
             "refresh_rate": {
                 "title": "Verversingsinterval",
                 "helper": "Controleert elke x minuten op wijzigingen in de kalenderactiviteiten."
+            },
+            "max_events": {
+                "title": "Maximaal aantal items",
+                "helper": "Beperkt het aantal getoonde afspraken, bijv. 4 om altijd de volgende 4 ophaalmomenten te tonen. 0 of leeg toont ze allemaal."
+            },
+            "show_empty": {
+                "title": "Tonen als leeg",
+                "helper": "Houdt de kaart zichtbaar met een melding als er geen ophaling is, in plaats van haar te verbergen."
+            },
+            "ignore_time": {
+                "title": "Tijden negeren",
+                "helper": "Negeert alle tijden en behandelt elke afspraak als een hele-dag-afspraak."
+            },
+            "match_description": {
+                "title": "Ook in beschrijving zoeken",
+                "helper": "Zoekt de patronen ook in de beschrijving van de afspraak. Een afspraak met meerdere afvalsoorten wordt per gevonden soort getoond."
+            },
+            "location": {
+                "title": "Locatie",
+                "helper": "Filtert afspraken op de opgegeven locatie. Zonder locatie worden alle afspraken gebruikt."
+            },
+            "only_all_day_events": {
+                "title": "Alleen hele-dag-afspraken",
+                "helper": "Activeer deze optie om alleen hele-dag-afspraken te gebruiken, anders worden alle afspraken gebruikt."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Icoon",
                         "pattern": "Detectiepatroon",
                         "picture_url": "Afbeeldings-URL",
-                        "picture_url_description": "Als er een afbeeldings-URL is opgegeven, wordt de bijbehorende afbeelding weergegeven in plaats van het icoon. Plaats een afbeelding in de `/config/www` map en gebruik `/local/[bestandsnaam]`."
+                        "picture_url_description": "Als er een afbeeldings-URL is opgegeven, wordt de bijbehorende afbeelding weergegeven in plaats van het icoon. Plaats een afbeelding in de `/config/www` map en gebruik `/local/[bestandsnaam]`.",
+                        "pattern_exact": "Exact patroon gebruiken",
+                        "pattern_exact_description": "Het patroon moet exact overeenkomen met de titel van de afspraak. Hoofdletters worden genegeerd."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entiteit niet gevonden",
+        "not_found": {
+            "title": "Geen entiteiten ingesteld",
+            "description": "Selecteer minstens één agenda-entiteit om TrashCard te laten werken."
+        },
         "trash": {
             "today": "vandaag",
             "tomorrow": "morgen",
@@ -113,7 +142,16 @@
             "daysleft": "over <DAYS> dag",
             "daysleft_more": "over <DAYS> dagen",
             "daysleft_from_till": "over <DAYS> dag\ntussen <START> en <END>",
-            "daysleft_more_from_till": "over <DAYS> dagen\ntussen <START> en <END>"
+            "daysleft_more_from_till": "over <DAYS> dagen\ntussen <START> en <END>",
+            "daysleftend": "eindigt over <DAYS> dag",
+            "daysleftend_more": "eindigt over <DAYS> dagen",
+            "daysleftend_till": "eindigt over <DAYS> dag\nom <END>",
+            "daysleftend_more_till": "eindigt over <DAYS> dagen\nom <END>"
+        },
+        "empty": {
+            "description": "Er zijn momenteel geen afspraken gevonden. Deze melding is alleen zichtbaar tijdens het bewerken.",
+            "no_events_one": "Geen ophaling vandaag of morgen",
+            "no_events": "Geen ophaling in de komende <DAYS> dagen"
         }
     }
 }

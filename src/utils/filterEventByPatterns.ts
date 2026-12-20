@@ -1,12 +1,22 @@
 import type { CalendarEvent } from './calendarEvents';
 import type { ItemSettings } from './itemSettings';
 
-const filterEventByPatterns = ({ pattern, pattern_exact }: ItemSettings, { content: { summary }}: CalendarEvent) => {
-  if (pattern_exact) {
-    return pattern && summary.toLowerCase() === pattern.toLowerCase();
+const filterEventByPatterns = (
+  { pattern, pattern_exact }: ItemSettings,
+  { content: { summary, description }}: CalendarEvent,
+  matchDescription = false
+): boolean => {
+  if (!pattern) {
+    return false;
   }
 
-  return pattern && summary.toLowerCase().includes(pattern.toLowerCase());
+  const search = pattern.toLowerCase();
+
+  if (pattern_exact ? summary.toLowerCase() === search : summary.toLowerCase().includes(search)) {
+    return true;
+  }
+
+  return matchDescription && Boolean(description?.toLowerCase().includes(search));
 };
 
 export {

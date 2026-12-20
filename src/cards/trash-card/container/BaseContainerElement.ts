@@ -12,6 +12,6 @@ interface BaseContainerElement extends HTMLElement {
   setHass: (hass?: HomeAssistant) => void;
 }
 
-export {
+export type {
   BaseContainerElement
 };

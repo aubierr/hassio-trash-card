@@ -45,12 +45,16 @@ interface TrashCardConfig {
   pattern?: ItemSettings[];
   location?: string;
   next_days?: number;
+  max_events?: number;
+  show_empty?: boolean;
+  match_description?: boolean;
   items_per_row?: number;
   filter_events?: boolean;
   full_size?: boolean;
   drop_todayevents_from?: string;
   use_summary?: boolean;
   hide_time_range?: boolean;
+  ignore_time?: boolean;
   event_grouping?: boolean;
   day_style?: typeof DAYSTYLES[number];
   day_style_format?: string;
@@ -83,7 +87,11 @@ const entityCardConfigStruct = assign(
     full_size: optional(boolean()),
     use_summary: optional(boolean()),
     hide_time_range: optional(boolean()),
+    ignore_time: optional(boolean()),
     next_days: optional(integer()),
+    max_events: optional(integer()),
+    show_empty: optional(boolean()),
+    match_description: optional(boolean()),
     items_per_row: optional(integer()),
     refresh_rate: optional(integer()),
     drop_todayevents_from: optional(string()),

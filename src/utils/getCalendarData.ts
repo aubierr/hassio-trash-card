@@ -2,6 +2,8 @@ import { eventsToItems } from './eventsToItems';
 import { findActiveEvents } from './findActiveEvents';
 import { normaliseEvents } from './normaliseEvents';
 import { filterDuplicatedItems } from './filterDuplicatedItems';
+import { convertTimedEventsToAllDay } from './convertTimedEventsToAllDay';
+import { limitItems } from './limitItems';
 
 import type { Debugger } from './debugger';
 import type { HomeAssistant } from './ha';
@@ -40,7 +42,11 @@ const getCalendarData = async (
   debuggerInstance.log(`timezone`, timezoneOffset);
   debuggerInstance.log(`calendar data`, rawCalendarEvents);
 
-  const normalisedEvents = normaliseEvents(rawCalendarEvents);
+  const events = config.ignore_time ?
+    convertTimedEventsToAllDay(rawCalendarEvents, hass.config.time_zone) :
+    rawCalendarEvents;
+
+  const normalisedEvents = normaliseEvents(events);
 
   normalisedEvents.sort((evtA, evtB) => evtA.date.start.getTime() - evtB.date.start.getTime());
 
@@ -60,7 +66,9 @@ const getCalendarData = async (
       // eslint-disable-next-line @typescript-eslint/naming-convention
       filter_events: config.filter_events,
       // eslint-disable-next-line @typescript-eslint/naming-convention
-      only_all_day_events: config.only_all_day_events
+      only_all_day_events: config.only_all_day_events,
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      match_description: config.match_description
     },
     dropAfter,
     now,
@@ -72,14 +80,21 @@ const getCalendarData = async (
 
   const eventItems = eventsToItems(activeEvents, {
     pattern: config.pattern!,
-    useSummary: Boolean(config.use_summary)
+    useSummary: Boolean(config.use_summary),
+    matchDescription: Boolean(config.match_description)
   });
 
   debuggerInstance.log(`eventsToItems`, eventItems);
 
-  return !config.event_grouping ?
+  const groupedItems = !config.event_grouping ?
     eventItems :
     filterDuplicatedItems(eventItems);
+
+  const limitedItems = limitItems(groupedItems, config.max_events);
+
+  debuggerInstance.log(`limitItems`, limitedItems);
+
+  return limitedItems;
 };
 
 export {

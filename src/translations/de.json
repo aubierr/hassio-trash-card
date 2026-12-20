@@ -17,7 +17,7 @@
             },
             "day_style_format": {
                 "title": "Eigenes Datumsformat",
-                "helper": "Definiere ein eigenes Datumsformat. (dd = Tag mit führender 0, d = Tag, MM = Monat mit führender 0, M = Monat, yy = Jahr kurz, yyyy = Jahr lang) | z.B. ergibt dd.MM.yyyy = 03.04.2024, wobei d.M.yy = 3.4.24 ergeben würde."
+                "helper": "Definiere ein eigenes Datumsformat. Unterstützte Platzhalter: `{{counter}}`. (dd = Tag mit führender 0, d = Tag, MM = Monat mit führender 0, M = Monat, yy = Jahr kurz, yyyy = Jahr lang, ccc = Tag kurz, cccc = Tag lang) | z.B. ergibt dd.MM.yyyy = 03.04.2024, d.M.yy = 3.4.24 und `{{counter}} 'am' dd.MM.yy` = in 2 Tagen am 03.04.24."
             },
             "card_style": {
                 "title": "Darstellung",
@@ -55,9 +55,33 @@
                 "appearance": "Darstellung",
                 "patterns": "Vorlagen"
             },
+            "max_events": {
+                "title": "Maximale Anzahl an Einträgen",
+                "helper": "Begrenzt die Anzahl der angezeigten Ereignisse, z.B. 4 um immer die nächsten 4 Abholtermine anzuzeigen. 0 oder leer zeigt alle an."
+            },
+            "show_empty": {
+                "title": "Anzeigen wenn leer",
+                "helper": "Die Karte bleibt mit einem Platzhalter sichtbar, wenn keine Abholung ansteht, statt ausgeblendet zu werden."
+            },
             "refresh_rate": {
                 "title": "Aktualisierungsintervall",
                 "helper": "Prüfung aller x Minuten auf Änderungen im Kalender."
+            },
+            "ignore_time": {
+                "title": "Uhrzeiten ignorieren",
+                "helper": "Ignoriert die Uhrzeiten und behandelt alle Ereignisse als Ganztagsereignisse."
+            },
+            "match_description": {
+                "title": "Muster in Beschreibung suchen",
+                "helper": "Sucht die Muster auch in der Beschreibung des Termins. Ein Termin mit mehreren Abfallarten wird für jede passende Art angezeigt."
+            },
+            "location": {
+                "title": "Ort",
+                "helper": "Termine nach dem angegebenen Ort filtern. Ohne Angabe werden alle verwendet."
+            },
+            "only_all_day_events": {
+                "title": "Nur ganztägige Termine",
+                "helper": "Aktivieren, um nur ganztägige Termine zu verwenden. Andernfalls werden alle Termine verwendet."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Symbol",
                         "pattern": "Mustererkennung (z.B. Rest für Restmüll)",
                         "picture_url": "Bild-URL",
-                        "picture_url_description": "Wenn eine Bild-URL angegeben wird, wird das entsprechende Bild anstelle des Icons angezeigt. Lege dazu einfach ein Bild in dem `/config/www` Ordner ab und verwende `/local/[Dateiname]`."
+                        "picture_url_description": "Wenn eine Bild-URL angegeben wird, wird das entsprechende Bild anstelle des Icons angezeigt. Lege dazu einfach ein Bild in dem `/config/www` Ordner ab und verwende `/local/[Dateiname]`.",
+                        "pattern_exact": "Exaktes Muster verwenden",
+                        "pattern_exact_description": "Das Muster muss exakt dem Titel des Kalendertermins entsprechen. Groß- und Kleinschreibung wird ignoriert."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entität nicht gefunden",
+        "not_found": {
+            "title": "Keine Entitäten definiert",
+            "description": "Bitte mindestens eine Kalender-Entität auswählen, damit TrashCard funktioniert."
+        },
         "trash": {
             "today": "Heute",
             "tomorrow": "Morgen",
@@ -117,6 +146,12 @@
             "daysleftend": "endet in <DAYS> Tag",
             "daysleftend_more": "endet in <DAYS> Tagen",
             "daysleftend_till": "endet in <DAYS> Tag\num <END> Uhr",
-            "daysleftend_more_till": "endet in <DAYS> Tagen\num <END> Uhr"        }
+            "daysleftend_more_till": "endet in <DAYS> Tagen\num <END> Uhr"
+        },
+        "empty": {
+            "no_events_one": "Keine Abholung heute oder morgen",
+            "no_events": "Keine Abholung in den nächsten <DAYS> Tagen",
+            "description": "Aktuell wurden keine Termine gefunden. Diese Meldung ist nur während der Bearbeitung sichtbar."
+        }
     }
 }

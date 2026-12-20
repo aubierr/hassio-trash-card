@@ -1,21 +1,10 @@
 const isTodayAfter = (now: Date, dropAfter: string): boolean => {
-  const [ hours, minutes, seconds ] = dropAfter.split(':');
+  const [ hours = 0, minutes = 0, seconds = 0 ] = dropAfter.split(':').map(Number);
 
-  if (now.getHours() < Number(hours)) {
-    return false;
-  }
-  if (now.getHours() > Number(hours)) {
-    return true;
-  }
+  const nowInSeconds = (now.getHours() * 3_600) + (now.getMinutes() * 60) + now.getSeconds();
+  const dropAfterInSeconds = (hours * 3_600) + (minutes * 60) + seconds;
 
-  if (now.getMinutes() > Number(minutes)) {
-    return true;
-  }
-  if (now.getSeconds() >= Number(seconds)) {
-    return true;
-  }
-
-  return false;
+  return nowInSeconds >= dropAfterInSeconds;
 };
 
 export {
