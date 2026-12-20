@@ -4,6 +4,10 @@ interface ColorUiSelector {
   ui_color: Record<string, never>;
 }
 
+interface UiActionSelector {
+  ui_action: Record<string, unknown>;
+}
+
 interface BooleanSelector {
   boolean: Record<string, never>;
 }
@@ -70,7 +74,8 @@ type Selector =
   | NumberSelector
   | SelectSelector
   | BooleanSelector
-  | ColorUiSelector;
+  | ColorUiSelector
+  | UiActionSelector;
 
 interface HaDurationData {
   hours?: number;

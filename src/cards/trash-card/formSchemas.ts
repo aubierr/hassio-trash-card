@@ -322,6 +322,12 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       []
   ];
 
+  const interactions: HaFormSchema[] = [ 'tap_action', 'hold_action', 'double_tap_action' ].map(name => ({
+    name,
+    label: localize(`ui.panel.lovelace.editor.card.generic.${name}`),
+    selector: { ui_action: {}}
+  }));
+
   const schema: HaFormSchema[] = [
     {
       name: 'entities',
@@ -345,6 +351,13 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
       title: customLocalize('editor.form.tabs.appearance'),
       icon: 'mdi:palette',
       schema: appearance
+    },
+    {
+      type: 'expandable',
+      name: '',
+      title: localize('ui.panel.lovelace.editor.card.generic.interactions'),
+      icon: 'mdi:gesture-tap',
+      schema: interactions
     }
   ];
 

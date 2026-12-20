@@ -135,9 +135,27 @@ All the options listed below are available in the dashboard editor, but configur
 | `day_style_format` | string  | `yyyy.MM.dd` | Only for `day_style: custom`. [Luxon format](https://moment.github.io/luxon/#/formatting?id=table-of-tokens) with the optional `{{counter}}` placeholder, see [Custom date formats](#custom-date-formats). |
 | `hide_time_range`  | boolean | `false`      | Hide the time of events that aren't all-day events. |
 | `show_empty`       | boolean | `false`      | Keep the card visible with a "no pickup" placeholder when there is no event, instead of hiding it. Useful to keep a stable dashboard layout. |
-| `debug`            | boolean | `false`      | Show debug information to help fixing bugs. |
+| `debug`            | boolean | `false`      | Show a debug panel above the card with the calendar data and how it was processed. The card stays visible even without events. |
 
 In a sections dashboard, the `card` style fills the height you give the card in the layout tab.
+
+#### Actions
+
+| Name                | Type   | Default | Description |
+| :------------------ | :----- | :------ | :---------- |
+| `tap_action`        | [action](https://www.home-assistant.io/dashboards/actions/) | `none` | Action when the card is tapped. |
+| `hold_action`       | [action](https://www.home-assistant.io/dashboards/actions/) | `none` | Action when the card is held for half a second. |
+| `double_tap_action` | [action](https://www.home-assistant.io/dashboards/actions/) | `none` | Action when the card is tapped twice quickly. |
+
+All Home Assistant actions are supported (`more-info`, `navigate`, `url`, `perform-action`, ...). `more-info` opens the first calendar of `entities`. They can also be set in the visual editor, in the **Interactions** section.
+
+```yaml
+tap_action:
+  action: more-info
+hold_action:
+  action: navigate
+  navigation_path: /calendar
+```
 
 #### Custom date formats
 
@@ -167,7 +185,7 @@ Unknown complete placeholders remain visible and unchanged. For example, `{{not_
 
 | Name            | Type    | Default  | Description |
 | :-------------- | :------ | :------- | :---------- |
-| `type`          | `organic`, `paper`, `recycle`, `waste`, `others` or `custom` | Required | Kind of trash. Use `custom` as often as needed for additional types. `others` is used for events that match no pattern. |
+| `type`          | `organic`, `paper`, `recycle`, `waste`, `others` or `custom` | Required | Kind of trash. Use `custom` as often as needed for additional types. `others` is used for events that match no pattern; without an `others` entry they get the `mdi:dump-truck` icon in purple. |
 | `label`         | string  | Optional | The label that will be displayed. |
 | `icon`          | string  | Optional | The icon that will be displayed, e.g. `mdi:recycle`. |
 | `color`         | string  | Optional | The color of the card or icon: `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `light-grey`, `grey`, `dark-grey`, `blue-grey`, `black`, `white`, `primary`, `accent` or `disabled`. |

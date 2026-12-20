@@ -9,6 +9,7 @@ import { getCalendarData } from '../../utils/getCalendarData';
 import { getTimeZoneOffset } from '../../utils/getTimeZoneOffset';
 import { fireEvent } from '../../utils/fireEvent';
 import { hasEntities } from '../../utils/hasEntities';
+import { ActionHandler, hasAnyAction } from '../../utils/actionHandler';
 
 import './container';
 import './items/empty';
@@ -37,12 +38,6 @@ registerCustomCard({
 const RETRY_RATE = 60 * 1_000;
 
 const configDefaults = {
-  tap_action: {
-    action: 'more-info'
-  },
-  hold_action: {
-    action: 'more-info'
-  },
   with_label: true,
   debug: false
 };
@@ -88,6 +83,24 @@ export class TrashCard extends LitElement {
   private fetching = false;
 
   private lastDropAfter?: boolean;
+
+  private readonly actionHandler = new ActionHandler(this, () => this.config && {
+    // The more-info dialog opens the first calendar of the card.
+    entity: this.config.entities?.[0],
+    tap_action: this.config.tap_action,
+    hold_action: this.config.hold_action,
+    double_tap_action: this.config.double_tap_action
+  });
+
+  public connectedCallback (): void {
+    super.connectedCallback();
+    this.actionHandler.connect();
+  }
+
+  public disconnectedCallback (): void {
+    super.disconnectedCallback();
+    this.actionHandler.disconnect();
+  }
 
   public get hass (): HomeAssistant | undefined {
     // eslint-disable-next-line no-underscore-dangle
@@ -238,9 +251,30 @@ export class TrashCard extends LitElement {
     fireEvent(this, 'card-visibility-changed', { value: true });
   }
 
+  protected updated (changedProps: PropertyValues): void {
+    super.updated(changedProps);
+
+    if (changedProps.has('config') && this.config) {
+      const actionable = hasAnyAction(this.config);
+
+      this.toggleAttribute('actionable', actionable);
+      if (actionable) {
+        this.setAttribute('role', 'button');
+        this.tabIndex = 0;
+      } else {
+        this.removeAttribute('role');
+        this.removeAttribute('tabindex');
+      }
+    }
+  }
+
   public static readonly styles = css`
     :host {
       height: 100%;
+    }
+
+    :host([actionable]) {
+      cursor: pointer;
     }
   `;
 
