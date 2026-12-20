@@ -5,7 +5,7 @@ Releases 1.3.0 to 2.4.7 of the original project are described in the
 Releases of this fork are listed below and in its
 [GitHub releases](https://github.com/aubierr/hassio-trash-card/releases).
 
-## 2.5.0 (unreleased)
+## [2.5.0](https://github.com/aubierr/hassio-trash-card/releases/tag/2.5.0) (2026-12-20)
 
 Requires Home Assistant 2025.3 or newer.
 

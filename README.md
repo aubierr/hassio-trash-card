@@ -4,12 +4,15 @@
 [![License][license-shield]](LICENSE)
 [![HACS Custom][hacs-shield]][hacs-custom]
 [![Build][build-badge]][actions]
+[![HACS validation][hacs-validation-badge]][actions]
 [![GitHub Activity][commits-shield]][commits]
 
 > [!NOTE]
 > This is a fork of [idaho/hassio-trash-card](https://github.com/idaho/hassio-trash-card) by Florian Triebel, with modifications (see the git history and [NOTICE](NOTICE)). It is distributed under the same [Apache-2.0 license](LICENSE).
 >
-> Compared to the original 2.4.7 it adds `max_events`, `show_empty`, `ignore_time`, `match_description`, the `{{counter}}` date placeholder, Catalan and Lithuanian, complete translations, and fixes for memory/request growth, stale pickups and the `drop_todayevents_from` time.
+> Since version 2.5.0 it adds `max_events`, `show_empty`, `ignore_time`, `match_description`, the `{{counter}}` date placeholder, Catalan and Lithuanian, complete translations, and fixes for memory/request growth, stale pickups and the `drop_todayevents_from` time. See the [changelog](CHANGELOG.md) for details.
+>
+> Bugs and ideas for this fork: [open an issue][issues].
 
 ---
 <img width="510" alt="new-overview" src="https://github.com/idaho/hassio-trash-card/assets/664101/8adeaf6a-f236-4972-805d-e173c3aa554b">
@@ -42,8 +45,10 @@ This fork is not part of the HACS default list, so add it as a custom repository
 1. Open HACS in Home Assistant.
 2. Open the menu (⋮) in the top right corner and choose **Custom repositories**.
 3. Enter `https://github.com/aubierr/hassio-trash-card`, select the type **Dashboard** and click **Add**.
-4. Search for "TrashCard", open it and click **Download**.
+4. Search for "TrashCard", open it and click **Download** (latest version: see the release badge above).
 5. Reload your browser.
+
+Updates are then offered by HACS like for any other repository.
 
 If the original TrashCard is already installed through HACS, remove it first so that only one `trashcard.js` resource is loaded.
 
@@ -279,6 +284,7 @@ pattern:
 - **The card is not shown:** without events in the next `next_days` days the card hides itself. Increase `next_days` or enable `show_empty`.
 - **Wrong or missing events:** enable `debug: true` and look at the debug data shown in the card; include it when you report a bug.
 - **Colors are ignored:** some themes override the card colors; try the default theme to check.
+- **Still stuck?** [Open an issue][issues] with your card configuration, your Home Assistant and TrashCard versions, and the debug data.
 
 ## Development
 
@@ -288,6 +294,15 @@ npm run build   # dist/trashcard.js
 npm run qa      # lint + tests
 npm start       # rebuild on change and serve dist/ on port 5200
 ```
+
+Requires Node.js 22.22 or newer.
+
+### Releasing
+
+1. Add the changes to [CHANGELOG.md](CHANGELOG.md) and merge them into `main`.
+2. In the **Actions** tab, run the **Create new version** workflow with the new version (e.g. `2.5.1`).
+
+The workflow lints, tests and builds the card, commits the version, tags it and publishes the GitHub release with `trashcard.js`, which HACS then offers as an update. No secret is needed.
 
 ## Credits
 
@@ -305,3 +320,5 @@ TrashCard was created by [Florian Triebel (idaho)](https://github.com/idaho) and
 [actions]: https://github.com/aubierr/hassio-trash-card/actions
 [commits-shield]: https://img.shields.io/github/commit-activity/y/aubierr/hassio-trash-card.svg?style=for-the-badge
 [commits]: https://github.com/aubierr/hassio-trash-card/commits/main
+[hacs-validation-badge]: https://img.shields.io/github/actions/workflow/status/aubierr/hassio-trash-card/validate.yaml?label=HACS%20validation&style=for-the-badge
+[issues]: https://github.com/aubierr/hassio-trash-card/issues
