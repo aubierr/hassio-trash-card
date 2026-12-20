@@ -19,6 +19,13 @@ updates:
       separator: "-"
     rebase-strategy: "disabled"
     versioning-strategy: increase
+    ignore:
+      # TypeScript 7 is not supported yet by ts-jest and typescript-eslint.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Babel 8 is not supported yet by @rollup/plugin-babel.
+      - dependency-name: "@babel/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
