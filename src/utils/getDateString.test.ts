@@ -132,7 +132,7 @@ describe('getDateString', (): void => {
       makeHass()
     );
 
-    expect(result).toBe('today');
+    expect(result).toBe('Today');
   });
 
   test('Tomorrow takes precedence over a custom format containing the counter placeholder', () => {
@@ -144,7 +144,7 @@ describe('getDateString', (): void => {
       makeHass()
     );
 
-    expect(result).toBe('tomorrow');
+    expect(result).toBe('Tomorrow');
   });
 
   test('renders a timed event range only once with a counter placeholder', () => {
