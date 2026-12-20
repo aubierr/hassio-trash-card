@@ -28,13 +28,13 @@
         }
       },
       "alignment_style": {
-          "title": "Allineamento",
-          "values": {
-              "left": "sinistra",
-              "center": "centrato",
-              "right": "diritto",
-              "space": "distanziato"
-          }
+        "title": "Allineamento",
+        "values": {
+          "left": "sinistra",
+          "center": "centrato",
+          "right": "diritto",
+          "space": "distanziato"
+        }
       },
       "color_mode": {
         "title": "Applicare il colore a",
@@ -60,8 +60,28 @@
         "helper": "Controlla le modifiche al calendario ogni x minuti."
       },
       "location": {
-         "title": "Posizione",
-         "helper": "Filtra gli eventi in base a una determinata posizione; se non viene indicato nulla, vengono utilizzati tutti."
+        "title": "Posizione",
+        "helper": "Filtra gli eventi in base a una determinata posizione; se non viene indicato nulla, vengono utilizzati tutti."
+      },
+      "max_events": {
+        "title": "Numero massimo di voci",
+        "helper": "Limita il numero di eventi mostrati, ad es. 4 per vedere sempre i prossimi 4 ritiri. 0 o vuoto li mostra tutti."
+      },
+      "show_empty": {
+        "title": "Mostra se vuota",
+        "helper": "Mantiene la scheda visibile con un messaggio quando non ci sono ritiri, invece di nasconderla."
+      },
+      "ignore_time": {
+        "title": "Ignora gli orari",
+        "helper": "Ignora gli orari e considera ogni evento come evento di tutto il giorno."
+      },
+      "match_description": {
+        "title": "Cerca nella descrizione",
+        "helper": "Cerca i modelli anche nella descrizione dell'evento. Un evento con più tipi di ritiro viene mostrato una volta per ogni tipo trovato."
+      },
+      "only_all_day_events": {
+        "title": "Solo eventi di tutto il giorno",
+        "helper": "Attiva questa opzione per usare solo gli eventi di tutto il giorno, altrimenti vengono usati tutti."
       }
     },
     "card": {
@@ -113,7 +133,9 @@
       "description": "Per far funzionare TrashCard, selezionare almeno un'entità di calendario."
     },
     "empty": {
-      "description": "Al momento non è stato trovato alcun evento. Questo messaggio è disponibile solo durante la modifica."
+      "description": "Al momento non è stato trovato alcun evento. Questo messaggio è disponibile solo durante la modifica.",
+      "no_events_one": "Nessun ritiro oggi o domani",
+      "no_events": "Nessun ritiro nei prossimi <DAYS> giorni"
     },
     "trash": {
       "today": "Oggi",
@@ -125,7 +147,11 @@
       "daysleft": "tra <DAYS> giorni",
       "daysleft_more": "tra <DAYS> giorni",
       "daysleft_from_till": "tra <DAYS> giorni\ntra <START> e <END>",
-      "daysleft_more_from_till": "tra <DAYS> giorni\ntra <START> e <END>"
+      "daysleft_more_from_till": "tra <DAYS> giorni\ntra <START> e <END>",
+      "daysleftend": "termina tra <DAYS> giorno",
+      "daysleftend_more": "termina tra <DAYS> giorni",
+      "daysleftend_till": "termina tra <DAYS> giorno\nalle <END>",
+      "daysleftend_more_till": "termina tra <DAYS> giorni\nalle <END>"
     }
   }
 }

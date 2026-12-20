@@ -58,6 +58,30 @@
       "refresh_rate": {
         "title": "Atnaujinimo dažnumas",
         "helper": "Tikrinti kalendoriaus pakeitimus kas x minučių"
+      },
+      "max_events": {
+        "title": "Didžiausias įrašų skaičius",
+        "helper": "Riboja rodomų įvykių skaičių, pvz., 4, kad visada matytumėte 4 artimiausius išvežimus. 0 arba tuščia rodo visus."
+      },
+      "show_empty": {
+        "title": "Rodyti, kai tuščia",
+        "helper": "Kortelė lieka matoma su pranešimu, kai išvežimų nėra, užuot ją paslėpus."
+      },
+      "ignore_time": {
+        "title": "Ignoruoti laiką",
+        "helper": "Ignoruoja visus laikus ir kiekvieną įvykį laiko visos dienos įvykiu."
+      },
+      "match_description": {
+        "title": "Ieškoti aprašyme",
+        "helper": "Šablonų ieško ir įvykio aprašyme. Įvykis su keliomis atliekų rūšimis rodomas po kartą kiekvienai rastai rūšiai."
+      },
+      "location": {
+        "title": "Vieta",
+        "helper": "Filtruoja įvykius pagal nurodytą vietą. Jei vieta nenurodyta, naudojami visi."
+      },
+      "only_all_day_events": {
+        "title": "Tik visos dienos įvykiai",
+        "helper": "Įjunkite, jei norite naudoti tik visos dienos įvykius, kitaip naudojami visi."
       }
     },
     "card": {
@@ -95,7 +119,9 @@
             "icon": "Piktograma",
             "pattern": "Įvykio filtras",
             "picture_url": "Paveikslėlio URL",
-            "picture_url_description": "Jei nurodytas paveikslėlio URL, piktograma bus pakeista atitinkamu paveikslėliu. Įkelkite paveikslėlį į aplanką `/config/www` ir naudokite `/local/[failo pavadinimas]`."
+            "picture_url_description": "Jei nurodytas paveikslėlio URL, piktograma bus pakeista atitinkamu paveikslėliu. Įkelkite paveikslėlį į aplanką `/config/www` ir naudokite `/local/[failo pavadinimas]`.",
+            "pattern_exact": "Naudoti tikslų šabloną",
+            "pattern_exact_description": "Šablonas turi sutapti su kalendoriaus įvykio pavadinimu. Didžiosios ir mažosios raidės nesvarbu."
           }
         }
       }
@@ -103,7 +129,8 @@
   },
   "card": {
     "not_found": {
-      "title": "Elementas nerastas"
+      "title": "Elementas nerastas",
+      "description": "Pasirinkite bent vieną kalendoriaus objektą, kad TrashCard veiktų."
     },
     "trash": {
       "today": "šiandien",
@@ -115,7 +142,16 @@
       "daysleft": "po <DAYS> dienos",
       "daysleft_more": "po <DAYS> dienų",
       "daysleft_from_till": "po <DAYS> dienos\nnuo <START> iki <END>",
-      "daysleft_more_from_till": "po <DAYS> dienų\nnuo <START> iki <END>"
+      "daysleft_more_from_till": "po <DAYS> dienų\nnuo <START> iki <END>",
+      "daysleftend": "baigiasi po <DAYS> dienos",
+      "daysleftend_more": "baigiasi po <DAYS> d.",
+      "daysleftend_till": "baigiasi po <DAYS> dienos\n<END>",
+      "daysleftend_more_till": "baigiasi po <DAYS> d.\n<END>"
+    },
+    "empty": {
+      "description": "Įvykių nerasta. Šis pranešimas matomas tik redagavimo metu.",
+      "no_events_one": "Šiandien ir rytoj išvežimų nėra",
+      "no_events": "Artimiausias <DAYS> d. išvežimų nėra"
     }
   }
 }

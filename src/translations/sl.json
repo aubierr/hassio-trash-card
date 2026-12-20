@@ -58,6 +58,30 @@
             "refresh_rate": {
                 "title": "Interval posodabljanja",
                 "helper": "Preverite spremembe v koledarju vsakih x minut"
+            },
+            "max_events": {
+                "title": "Največje število vnosov",
+                "helper": "Omeji število prikazanih dogodkov, npr. 4 za stalen prikaz naslednjih 4 odvozov. 0 ali prazno prikaže vse."
+            },
+            "show_empty": {
+                "title": "Prikaži, ko je prazno",
+                "helper": "Kartica ostane vidna s sporočilom, ko ni odvoza, namesto da bi se skrila."
+            },
+            "ignore_time": {
+                "title": "Prezri ure",
+                "helper": "Prezre vse ure in vsak dogodek obravnava kot celodnevni dogodek."
+            },
+            "match_description": {
+                "title": "Išči v opisu",
+                "helper": "Vzorce išče tudi v opisu dogodka. Dogodek z več vrstami odpadkov se prikaže enkrat za vsako najdeno vrsto."
+            },
+            "location": {
+                "title": "Lokacija",
+                "helper": "Filtrira dogodke po podani lokaciji. Brez lokacije se uporabijo vsi."
+            },
+            "only_all_day_events": {
+                "title": "Samo celodnevni dogodki",
+                "helper": "Vklopite za uporabo samo celodnevnih dogodkov, sicer se uporabijo vsi."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Ikona",
                         "pattern": "Vzorec zaznavanja",
                         "picture_url": "URL slike",
-                        "picture_url_description": "Če je uporabljen URL slike, se namesto ikone prikaže ustrezna slika. Postavite sliko v mapo '/config/www' in uporabite '/local/[ime_datoteke]'."
+                        "picture_url_description": "Če je uporabljen URL slike, se namesto ikone prikaže ustrezna slika. Postavite sliko v mapo '/config/www' in uporabite '/local/[ime_datoteke]'.",
+                        "pattern_exact": "Uporabi natančen vzorec",
+                        "pattern_exact_description": "Vzorec mora biti enak naslovu dogodka v koledarju. Velike in male črke niso pomembne."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Ne najdem entitete",
+        "not_found": {
+            "title": "Ni izbranih entitet",
+            "description": "Izberite vsaj eno entiteto koledarja, da bo TrashCard deloval."
+        },
         "trash": {
             "today": "danes",
             "tomorrow": "jutri",
@@ -113,7 +142,16 @@
             "daysleft": "čez <DAYS> dan",
             "daysleft_more": "čez <DAYS> dni",
             "daysleft_from_till": "čez <DAYS> dan\nmed <START> in <END>",
-            "daysleft_more_from_till": "čez <DAYS> dni\nmed <START> in <END>"
+            "daysleft_more_from_till": "čez <DAYS> dni\nmed <START> in <END>",
+            "daysleftend": "konča se čez <DAYS> dan",
+            "daysleftend_more": "konča se čez <DAYS> dni",
+            "daysleftend_till": "konča se čez <DAYS> dan\nob <END>",
+            "daysleftend_more_till": "konča se čez <DAYS> dni\nob <END>"
+        },
+        "empty": {
+            "description": "Ni najdenih dogodkov. To sporočilo je vidno samo med urejanjem.",
+            "no_events_one": "Danes in jutri ni odvoza",
+            "no_events": "V naslednjih <DAYS> dneh ni odvoza"
         }
     }
 }

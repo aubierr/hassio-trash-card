@@ -74,6 +74,14 @@
             "match_description": {
                 "title": "Muster in Beschreibung suchen",
                 "helper": "Sucht die Muster auch in der Beschreibung des Termins. Ein Termin mit mehreren Abfallarten wird für jede passende Art angezeigt."
+            },
+            "location": {
+                "title": "Ort",
+                "helper": "Termine nach dem angegebenen Ort filtern. Ohne Angabe werden alle verwendet."
+            },
+            "only_all_day_events": {
+                "title": "Nur ganztägige Termine",
+                "helper": "Aktivieren, um nur ganztägige Termine zu verwenden. Andernfalls werden alle Termine verwendet."
             }
         },
         "card": {
@@ -111,14 +119,19 @@
                         "icon": "Symbol",
                         "pattern": "Mustererkennung (z.B. Rest für Restmüll)",
                         "picture_url": "Bild-URL",
-                        "picture_url_description": "Wenn eine Bild-URL angegeben wird, wird das entsprechende Bild anstelle des Icons angezeigt. Lege dazu einfach ein Bild in dem `/config/www` Ordner ab und verwende `/local/[Dateiname]`."
+                        "picture_url_description": "Wenn eine Bild-URL angegeben wird, wird das entsprechende Bild anstelle des Icons angezeigt. Lege dazu einfach ein Bild in dem `/config/www` Ordner ab und verwende `/local/[Dateiname]`.",
+                        "pattern_exact": "Exaktes Muster verwenden",
+                        "pattern_exact_description": "Das Muster muss exakt dem Titel des Kalendertermins entsprechen. Groß- und Kleinschreibung wird ignoriert."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Entität nicht gefunden",
+        "not_found": {
+            "title": "Keine Entitäten definiert",
+            "description": "Bitte mindestens eine Kalender-Entität auswählen, damit TrashCard funktioniert."
+        },
         "trash": {
             "today": "Heute",
             "tomorrow": "Morgen",
@@ -137,7 +150,8 @@
         },
         "empty": {
             "no_events_one": "Keine Abholung heute oder morgen",
-            "no_events": "Keine Abholung in den nächsten <DAYS> Tagen"
+            "no_events": "Keine Abholung in den nächsten <DAYS> Tagen",
+            "description": "Aktuell wurden keine Termine gefunden. Diese Meldung ist nur während der Bearbeitung sichtbar."
         }
     }
 }

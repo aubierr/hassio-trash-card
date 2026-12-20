@@ -58,6 +58,30 @@
             "refresh_rate": {
                 "title": "Interwał aktualizacji",
                 "helper": "Sprawdzanie zmian w kalendarzu co x minut."
+            },
+            "max_events": {
+                "title": "Maksymalna liczba pozycji",
+                "helper": "Ogranicza liczbę wyświetlanych wydarzeń, np. 4, aby zawsze widzieć 4 najbliższe odbiory. 0 lub puste pokazuje wszystkie."
+            },
+            "show_empty": {
+                "title": "Pokaż, gdy pusto",
+                "helper": "Karta pozostaje widoczna z komunikatem, gdy nie ma odbioru, zamiast zostać ukryta."
+            },
+            "ignore_time": {
+                "title": "Ignoruj godziny",
+                "helper": "Ignoruje godziny i traktuje każde wydarzenie jako całodniowe."
+            },
+            "match_description": {
+                "title": "Szukaj w opisie",
+                "helper": "Szuka wzorców również w opisie wydarzenia. Wydarzenie z kilkoma rodzajami odpadów jest pokazywane raz dla każdego znalezionego rodzaju."
+            },
+            "location": {
+                "title": "Lokalizacja",
+                "helper": "Filtruje wydarzenia według podanej lokalizacji. Bez lokalizacji używane są wszystkie."
+            },
+            "only_all_day_events": {
+                "title": "Tylko wydarzenia całodniowe",
+                "helper": "Włącz, aby używać tylko wydarzeń całodniowych, w przeciwnym razie używane są wszystkie."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Ikona",
                         "pattern": "Szablon wzorca",
                         "picture_url": "Adres URL obrazka",
-                        "picture_url_description": "Jeśli podano adres URL obrazu, odpowiedni obraz jest wyświetlany zamiast ikony. Umieść obrazek w folderze `/config/www` i użyj `/local/[nazwa_pliku]`."
+                        "picture_url_description": "Jeśli podano adres URL obrazu, odpowiedni obraz jest wyświetlany zamiast ikony. Umieść obrazek w folderze `/config/www` i użyj `/local/[nazwa_pliku]`.",
+                        "pattern_exact": "Użyj dokładnego wzorca",
+                        "pattern_exact_description": "Wzorzec musi być identyczny z tytułem wydarzenia w kalendarzu. Wielkość liter nie ma znaczenia."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Encji nie znaleziono",
+        "not_found": {
+            "title": "Nie wybrano encji",
+            "description": "Wybierz co najmniej jedną encję kalendarza, aby TrashCard działał."
+        },
         "trash": {
             "today": "dziś",
             "tomorrow": "jutro",
@@ -113,7 +142,16 @@
             "daysleft": "za <DAYS> dzień",
             "daysleft_more": "za <DAYS> dni",
             "daysleft_from_till": "za <DAYS> dni\npomiędzy <START> a <END>",
-            "daysleft_more_from_till": "za <DAYS> dni\npomiędzy <START> a <END>"
+            "daysleft_more_from_till": "za <DAYS> dni\npomiędzy <START> a <END>",
+            "daysleftend": "kończy się za <DAYS> dzień",
+            "daysleftend_more": "kończy się za <DAYS> dni",
+            "daysleftend_till": "kończy się za <DAYS> dzień\no <END>",
+            "daysleftend_more_till": "kończy się za <DAYS> dni\no <END>"
+        },
+        "empty": {
+            "description": "Nie znaleziono żadnych wydarzeń. Ten komunikat jest widoczny tylko podczas edycji.",
+            "no_events_one": "Brak odbioru dziś i jutro",
+            "no_events": "Brak odbioru w ciągu najbliższych <DAYS> dni"
         }
     }
 }

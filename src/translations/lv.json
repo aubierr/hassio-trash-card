@@ -58,6 +58,30 @@
             "refresh_rate": {
                 "title": "Atjaunināšanas intervāls",
                 "helper": "Pārbaudīt izmaiņas kalendārā ik pēc x minūtēm"
+            },
+            "max_events": {
+                "title": "Maksimālais ierakstu skaits",
+                "helper": "Ierobežo parādīto notikumu skaitu, piem., 4, lai vienmēr redzētu nākamās 4 izvešanas. 0 vai tukšs parāda visus."
+            },
+            "show_empty": {
+                "title": "Rādīt, ja tukšs",
+                "helper": "Kartīte paliek redzama ar ziņojumu, ja nav izvešanas, nevis tiek paslēpta."
+            },
+            "ignore_time": {
+                "title": "Ignorēt laikus",
+                "helper": "Ignorē visus laikus un katru notikumu uzskata par visas dienas notikumu."
+            },
+            "match_description": {
+                "title": "Meklēt aprakstā",
+                "helper": "Meklē paraugus arī notikuma aprakstā. Notikums ar vairākiem atkritumu veidiem tiek parādīts katram atrastajam veidam."
+            },
+            "location": {
+                "title": "Vieta",
+                "helper": "Filtrē notikumus pēc norādītās vietas. Ja vieta nav norādīta, tiek izmantoti visi."
+            },
+            "only_all_day_events": {
+                "title": "Tikai visas dienas notikumi",
+                "helper": "Ieslēdziet, lai izmantotu tikai visas dienas notikumus, citādi tiek izmantoti visi."
             }
         },
         "card": {
@@ -95,14 +119,19 @@
                         "icon": "Ikona",
                         "pattern": "Notikuma filtrs",
                         "picture_url": "Attēla URL",
-                        "picture_url_description": "Ja ir norādīts attēla URL, ikonas vietā tiek parādīts atbilstošais attēls. Ievietojiet attēlu mapē `/config/www` un izmantojiet `/local/[faila nosaukums]`."
+                        "picture_url_description": "Ja ir norādīts attēla URL, ikonas vietā tiek parādīts atbilstošais attēls. Ievietojiet attēlu mapē `/config/www` un izmantojiet `/local/[faila nosaukums]`.",
+                        "pattern_exact": "Izmantot precīzu paraugu",
+                        "pattern_exact_description": "Paraugam jābūt identiskam kalendāra notikuma nosaukumam. Lielie un mazie burti netiek ņemti vērā."
                     }
                 }
             }
         }
     },
     "card": {
-        "not_found": "Vienība nav atrasta",
+        "not_found": {
+            "title": "Nav izvēlētu entītiju",
+            "description": "Izvēlieties vismaz vienu kalendāra entītiju, lai TrashCard darbotos."
+        },
         "trash": {
             "today": "šodien",
             "tomorrow": "rīt",
@@ -113,7 +142,16 @@
             "daysleft": "pēc <DAYS> dienas",
             "daysleft_more": "pēc <DAYS> dienām",
             "daysleft_from_till": "pēc <DAYS> dienas\nno <START> līdz <END>",
-            "daysleft_more_from_till": "pēc <DAYS> dienām\nno <START> līdz <END>"
+            "daysleft_more_from_till": "pēc <DAYS> dienām\nno <START> līdz <END>",
+            "daysleftend": "beidzas pēc <DAYS> dienas",
+            "daysleftend_more": "beidzas pēc <DAYS> dienām",
+            "daysleftend_till": "beidzas pēc <DAYS> dienas\nplkst. <END>",
+            "daysleftend_more_till": "beidzas pēc <DAYS> dienām\nplkst. <END>"
+        },
+        "empty": {
+            "description": "Netika atrasts neviens notikums. Šis ziņojums redzams tikai rediģēšanas laikā.",
+            "no_events_one": "Šodien un rīt nav izvešanas",
+            "no_events": "Tuvākajās <DAYS> dienās nav izvešanas"
         }
     }
 }

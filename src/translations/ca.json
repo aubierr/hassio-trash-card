@@ -66,6 +66,22 @@
             "only_all_day_events": {
                 "title": "Només esdeveniments de tot el dia",
                 "helper": "Si només vols utilitzar entrades de tot el dia, activa aquesta opció; en cas contrari, s'utilitzaran totes les entrades."
+            },
+            "max_events": {
+                "title": "Nombre màxim d'entrades",
+                "helper": "Limita quants esdeveniments es mostren, p. ex. 4 per veure sempre les 4 properes recollides. 0 o buit els mostra tots."
+            },
+            "show_empty": {
+                "title": "Mostrar si és buida",
+                "helper": "Manté la targeta visible amb un missatge quan no hi ha cap recollida, en lloc d'amagar-la."
+            },
+            "ignore_time": {
+                "title": "Ignorar els horaris",
+                "helper": "Ignora tots els horaris i tracta cada esdeveniment com un esdeveniment de dia sencer."
+            },
+            "match_description": {
+                "title": "Cercar a la descripció",
+                "helper": "També cerca els patrons a la descripció de l'esdeveniment. Un esdeveniment amb diversos tipus de recollida es mostra una vegada per cada tipus trobat."
             }
         },
         "card": {
@@ -117,7 +133,9 @@
             "description": "Selecciona almenys una entitat de calendari perquè TrashCard funcioni."
         },
         "empty": {
-            "description": "Actualment no s'ha trobat cap esdeveniment. Aquest missatge només és visible durant l'edició."
+            "description": "Actualment no s'ha trobat cap esdeveniment. Aquest missatge només és visible durant l'edició.",
+            "no_events_one": "Cap recollida avui ni demà",
+            "no_events": "Cap recollida en els propers <DAYS> dies"
         },
         "trash": {
             "today": "Avui",

@@ -74,6 +74,14 @@
             "match_description": {
                 "title": "Chercher dans la description",
                 "helper": "Cherche aussi les motifs dans la description de l'événement. Un événement listant plusieurs types de collecte est affiché une fois par type trouvé."
+            },
+            "max_events": {
+                "title": "Nombre maximum d'entrées",
+                "helper": "Limite le nombre d'événements affichés, par ex. 4 pour toujours voir les 4 prochaines collectes. 0 ou vide les affiche tous."
+            },
+            "ignore_time": {
+                "title": "Ignorer les horaires",
+                "helper": "Ignore les horaires et traite chaque événement comme un événement sur la journée entière."
             }
         },
         "card": {

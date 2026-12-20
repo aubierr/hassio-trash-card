@@ -66,6 +66,22 @@
             "only_all_day_events": {
                 "title": "Pouze celodenní události",
                 "helper": "Pokud chcete používat pouze celodenní záznamy, aktivujte tuto možnost, jinak budou použity všechny záznamy."
+            },
+            "max_events": {
+                "title": "Maximální počet položek",
+                "helper": "Omezí počet zobrazených událostí, např. 4 pro trvalé zobrazení 4 nejbližších svozů. 0 nebo prázdné zobrazí vše."
+            },
+            "show_empty": {
+                "title": "Zobrazit, když je prázdná",
+                "helper": "Karta zůstane viditelná se zprávou, když není žádný svoz, místo aby se skryla."
+            },
+            "ignore_time": {
+                "title": "Ignorovat časy",
+                "helper": "Ignoruje všechny časy a považuje každou událost za celodenní."
+            },
+            "match_description": {
+                "title": "Hledat v popisu",
+                "helper": "Hledá vzory také v popisu události. Událost s více druhy odpadu se zobrazí jednou pro každý nalezený druh."
             }
         },
         "card": {
@@ -117,7 +133,9 @@
             "description": "Vyberte prosím alespoň jednu entitu kalendáře, aby TrashCard fungovala."
         },
         "empty": {
-            "description": "Momentálně nebyly nalezeny žádné události. Tato zpráva je dostupná pouze během úprav."
+            "description": "Momentálně nebyly nalezeny žádné události. Tato zpráva je dostupná pouze během úprav.",
+            "no_events_one": "Dnes ani zítra žádný svoz",
+            "no_events": "V příštích <DAYS> dnech žádný svoz"
         },
         "trash": {
             "today": "dnes",
@@ -129,7 +147,11 @@
             "daysleft": "za <DAYS> den",
             "daysleft_more": "za <DAYS> dní",
             "daysleft_from_till": "za <DAYS> den\nmezi <START> a <END>",
-            "daysleft_more_from_till": "za <DAYS> dní\nmezi <START> a <END>"
+            "daysleft_more_from_till": "za <DAYS> dní\nmezi <START> a <END>",
+            "daysleftend": "končí za <DAYS> den",
+            "daysleftend_more": "končí za <DAYS> dní",
+            "daysleftend_till": "končí za <DAYS> den\nv <END>",
+            "daysleftend_more_till": "končí za <DAYS> dní\nv <END>"
         }
     }
 }

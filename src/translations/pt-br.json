@@ -1,7 +1,9 @@
 {
   "card": {
     "empty": {
-      "description": "No momento, nenhum evento foi encontrado. Essa mensagem só está disponível durante a edição."
+      "description": "No momento, nenhum evento foi encontrado. Essa mensagem só está disponível durante a edição.",
+      "no_events_one": "Nenhuma coleta hoje ou amanhã",
+      "no_events": "Nenhuma coleta nos próximos <DAYS> dias"
     },
     "trash": {
       "day": "<DAY>",
@@ -13,7 +15,11 @@
       "today_from_till": "Hoje\nDe <START> a <END>",
       "daysleft_from_till": "em <DAYS> dia\nentre <START> e <END>",
       "tomorrow_from_till": "Amanhã\nentre <START> e <END>",
-      "daysleft_more_from_till": "em <DAYS> dias\nentre <START> e <END>"
+      "daysleft_more_from_till": "em <DAYS> dias\nentre <START> e <END>",
+      "daysleftend": "termina em <DAYS> dia",
+      "daysleftend_more": "termina em <DAYS> dias",
+      "daysleftend_till": "termina em <DAYS> dia\nàs <END>",
+      "daysleftend_more_till": "termina em <DAYS> dias\nàs <END>"
     },
     "not_found": {
       "title": "Nenhuma entidade definida",
@@ -129,6 +135,22 @@
       "only_all_day_events": {
         "title": "Somente eventos durante todo o dia",
         "helper": "Se você quiser usar apenas entradas para o dia inteiro, ative essa opção; caso contrário, todas as entradas serão usadas."
+      },
+      "max_events": {
+        "title": "Número máximo de itens",
+        "helper": "Limita quantos eventos são exibidos, por ex. 4 para sempre mostrar as próximas 4 coletas. 0 ou vazio mostra todos."
+      },
+      "show_empty": {
+        "title": "Mostrar quando vazio",
+        "helper": "Mantém o cartão visível com uma mensagem quando não há coleta, em vez de ocultá-lo."
+      },
+      "ignore_time": {
+        "title": "Ignorar horários",
+        "helper": "Ignora todos os horários e trata cada evento como um evento de dia inteiro."
+      },
+      "match_description": {
+        "title": "Procurar na descrição",
+        "helper": "Também procura os padrões na descrição do evento. Um evento com vários tipos de coleta é exibido uma vez para cada tipo encontrado."
       }
     }
   }
