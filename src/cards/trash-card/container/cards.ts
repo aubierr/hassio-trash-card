@@ -64,7 +64,12 @@ class Cards extends LitElement implements BaseContainerElement {
   public static get styles () {
     return [
       css`
+        :host {
+          display: block;
+          height: 100%;
+        }
         .card-container {
+          height: 100%;
           display: grid;
           grid-gap: var(--ha-section-grid-column-gap, 8px);
           grid-columns: auto;

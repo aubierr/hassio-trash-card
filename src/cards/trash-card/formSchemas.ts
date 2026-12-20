@@ -107,6 +107,12 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
           }
         },
         {
+          name: 'show_empty',
+          label: customLocalize(`editor.form.show_empty.title`),
+          helper: customLocalize(`editor.form.show_empty.helper`),
+          selector: { boolean: {}}
+        },
+        {
           name: 'refresh_rate',
           label: customLocalize(`editor.form.refresh_rate.title`),
           helper: customLocalize(`editor.form.refresh_rate.helper`),

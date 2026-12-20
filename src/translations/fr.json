@@ -12,7 +12,7 @@
                     "default": "Date",
                     "counter": "Jours jusqu'à",
                     "weekday": "Jour de la semaine",
-                    "custom" : "Propre format de date"
+                    "custom": "Propre format de date"
                 }
             },
             "day_style_format": {
@@ -66,7 +66,11 @@
             "only_all_day_events": {
                 "title": "Toute la journée",
                 "helper": "Limiter aux évenements 'Toute la journée'. Si désactivé tous les évévemlents seront utilisés."
-            }            
+            },
+            "show_empty": {
+                "title": "Afficher si vide",
+                "helper": "Garde la carte visible avec un message quand aucune collecte n'est prévue, au lieu de la masquer."
+            }
         },
         "card": {
             "generic": {
@@ -117,7 +121,9 @@
             "description": "Veuillez sélectionner au moins une entité de calendrier pour que TrashCard fonctionne."
         },
         "empty": {
-            "description": "Aucun événement trouvé. Ce message n'est visible que pendant l'édition."
+            "description": "Aucun événement trouvé. Ce message n'est visible que pendant l'édition.",
+            "no_events_one": "Aucune collecte aujourd'hui ni demain",
+            "no_events": "Aucune collecte dans les <DAYS> prochains jours"
         },
         "trash": {
             "today": "Aujourd'hui",

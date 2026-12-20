@@ -1,7 +1,7 @@
 import { getDayFromDate } from '../../utils/getDayFromDate';
 import { isTodayAfter } from '../../utils/isTodayAfter';
 import { registerCustomCard } from '../../utils/registerCustomCard';
-import { html, LitElement, nothing } from 'lit';
+import { css, html, LitElement, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { TRASH_CARD_EDITOR_NAME, TRASH_CARD_NAME } from './const';
 import { Debugger } from '../../utils/debugger';
@@ -234,7 +234,7 @@ export class TrashCard extends LitElement {
   protected update (changedProps: PropertyValues) {
     super.update(changedProps);
 
-    if (!this.preview && hasEntities(this.config!.entities) && (!this.currentItems || this.currentItems.length === 0)) {
+    if (!this.preview && !this.config!.show_empty && hasEntities(this.config!.entities) && (!this.currentItems || this.currentItems.length === 0)) {
       this.style.display = 'none';
       this.toggleAttribute('hidden', true);
       fireEvent(this, 'card-visibility-changed', { value: false });
@@ -245,6 +245,14 @@ export class TrashCard extends LitElement {
     this.style.display = 'block';
     this.toggleAttribute('hidden', false);
     fireEvent(this, 'card-visibility-changed', { value: true });
+  }
+
+  public static get styles () {
+    return css`
+      :host {
+        height: 100%;
+      }
+    `;
   }
 
   protected render () {

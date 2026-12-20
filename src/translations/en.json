@@ -59,6 +59,10 @@
                 "title": "Maximum number of entries",
                 "helper": "Limit how many events are displayed, e.g. 4 to always show the next 4 pickups. 0 or empty shows all of them."
             },
+            "show_empty": {
+                "title": "Show when empty",
+                "helper": "Keep the card visible with a placeholder when there is no pickup, instead of hiding it."
+            },
             "refresh_rate": {
                 "title": "Update interval",
                 "helper": "Check for changes in the calendar every x minutes"
@@ -125,7 +129,9 @@
             "description": "Please select at least one calendar entity to get TrashCard to work."
         },
         "empty": {
-            "description": "Currently no events found. This message is only available during editing."
+            "description": "Currently no events found. This message is only available during editing.",
+            "no_events_one": "No pickup today or tomorrow",
+            "no_events": "No pickup in the next <DAYS> days"
         },
         "trash": {
             "today": "Today",

@@ -59,6 +59,10 @@
                 "title": "Maximale Anzahl an Einträgen",
                 "helper": "Begrenzt die Anzahl der angezeigten Ereignisse, z.B. 4 um immer die nächsten 4 Abholtermine anzuzeigen. 0 oder leer zeigt alle an."
             },
+            "show_empty": {
+                "title": "Anzeigen wenn leer",
+                "helper": "Die Karte bleibt mit einem Platzhalter sichtbar, wenn keine Abholung ansteht, statt ausgeblendet zu werden."
+            },
             "refresh_rate": {
                 "title": "Aktualisierungsintervall",
                 "helper": "Prüfung aller x Minuten auf Änderungen im Kalender."
@@ -125,6 +129,11 @@
             "daysleftend": "endet in <DAYS> Tag",
             "daysleftend_more": "endet in <DAYS> Tagen",
             "daysleftend_till": "endet in <DAYS> Tag\num <END> Uhr",
-            "daysleftend_more_till": "endet in <DAYS> Tagen\num <END> Uhr"        }
+            "daysleftend_more_till": "endet in <DAYS> Tagen\num <END> Uhr"
+        },
+        "empty": {
+            "no_events_one": "Keine Abholung heute oder morgen",
+            "no_events": "Keine Abholung in den nächsten <DAYS> Tagen"
+        }
     }
 }
