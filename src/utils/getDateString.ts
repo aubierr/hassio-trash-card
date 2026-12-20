@@ -136,7 +136,7 @@ const getDateString = (
       day: 'numeric'
     }) :
     (() => {
-      const customDateFormat = dayStyleFormat ?? 'dd.mm.YYYY';
+      const customDateFormat = dayStyleFormat ?? 'yyyy.MM.dd';
 
       const dateForCustomFormat =
         customDateFormat.includes('{{') &&

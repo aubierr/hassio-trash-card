@@ -246,4 +246,16 @@ describe('counterString', (): void => {
 
     expect(result).toBe('in 2 days');
   });
+
+  test('falls back to the documented yyyy.MM.dd format when no custom format is set', () => {
+    const result = getDateString(
+      makeItem('2025-01-10T00:00:00'),
+      true,
+      'custom',
+      undefined,
+      makeHass()
+    );
+
+    expect(result).toBe('2025.01.10');
+  });
 });
