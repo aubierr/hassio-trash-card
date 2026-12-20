@@ -59,14 +59,14 @@ const formatWithPlaceholders = (
   );
 };
 
-const getTimeString = (customLocalize, offset: string, day?: string, startTime?: string, endTime?: string, excludeTime?: boolean, short?: boolean) => {
+const getTimeString = (customLocalize, offset: string, day?: string, startTime?: string, endTime?: string, excludeTime?: boolean) => {
   if (offset === 'today' || offset === 'tomorrow') {
-    const key = `card.trash.${offset}${startTime && !excludeTime ? '_from_till' : ''}${startTime && !excludeTime && short ? '_short' : ''}`;
+    const key = `card.trash.${offset}${startTime && !excludeTime ? '_from_till' : ''}`;
 
     return `${customLocalize(`${key}`).replace('<START>', startTime ?? '').replace('<END>', endTime ?? '')}`;
   }
 
-  const key = `card.trash.day${startTime && !excludeTime ? '_from_till' : ''}${startTime && !excludeTime && short ? '_short' : ''}`;
+  const key = `card.trash.day${startTime && !excludeTime ? '_from_till' : ''}`;
 
   return customLocalize(`${key}`).replace('<DAY>', day).replace('<START>', startTime ?? '').replace('<END>', endTime ?? '');
 };
@@ -109,7 +109,7 @@ const getDateString = (
     undefined;
 
   if (stateDay === todayDay || stateDay === tomorrowDay) {
-    return getTimeString(customLocalize, stateDay === todayDay ? 'today' : 'tomorrow', undefined, startTime, endTime, excludeTime, false);
+    return getTimeString(customLocalize, stateDay === todayDay ? 'today' : 'tomorrow', undefined, startTime, endTime, excludeTime);
   }
 
   if (dayStyle === 'counter') {
@@ -154,7 +154,7 @@ const getDateString = (
       );
     })();
 
-  return getTimeString(customLocalize, 'day', day, startTime, endTime, excludeTime, false);
+  return getTimeString(customLocalize, 'day', day, startTime, endTime, excludeTime);
 };
 
 export {
