@@ -40,7 +40,6 @@ const configDefaults = {
   tap_action: {
     action: 'more-info'
   },
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   hold_action: {
     action: 'more-info'
   },

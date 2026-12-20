@@ -245,7 +245,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
           [{
             name: 'event_grouping',
             label: customLocalize(`editor.card.generic.event_grouping`),
-            selector: { boolean: { default: true }}
+            selector: { boolean: {}}
           }] as HaFormSchema[] :
           [],
         ...currentValues.card_style === 'card' || currentValues.card_style === 'chip' ?

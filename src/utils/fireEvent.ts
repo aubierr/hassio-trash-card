@@ -1,41 +1,32 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable no-undef */
 declare global {
-  // eslint-disable-next-line @typescript-eslint/no-empty-interface
+
+  // Declaration merging: each module adds its own events to this interface.
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface HASSDomEvents {}
 }
 
 type ValidHassDomEvent = keyof HASSDomEvents;
 
-// eslint-disable-next-line @typescript-eslint/naming-convention
 const fireEvent = <HassEvent extends ValidHassDomEvent>(
   node: HTMLElement | Window,
   type: HassEvent,
   detail?: HASSDomEvents[HassEvent],
-  options?: {
+  options: {
     bubbles?: boolean;
     cancelable?: boolean;
     composed?: boolean;
-  }
+  } = {}
 ) => {
-  // eslint-disable-next-line no-param-reassign
-  options = options ?? {};
-
-  // @ts-expect-error 2322
-  // eslint-disable-next-line no-param-reassign
-  detail = !detail ? {} : detail;
-
-  const event = new Event(type, {
+  const event = new CustomEvent(type, {
     bubbles: options.bubbles ?? true,
     cancelable: Boolean(options.cancelable),
-    composed: options.composed ?? true
+    composed: options.composed ?? true,
+    detail: detail ?? {}
   });
 
-  (event as any).detail = detail;
-  try {
-    node.dispatchEvent(event);
-  // eslint-disable-next-line no-empty
-  } catch {}
+  node.dispatchEvent(event);
 
   return event;
 };

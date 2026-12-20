@@ -13,7 +13,6 @@ class LogRow extends LitElement {
       return nothing;
     }
 
-    // eslint-disable-next-line prefer-destructuring
     const { message, data } = this.item;
 
     return html`

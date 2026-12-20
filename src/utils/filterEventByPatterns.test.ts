@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { filterEventByPatterns } from './filterEventByPatterns';
 import { eventsToItems } from './eventsToItems';
 
@@ -12,7 +11,7 @@ const event = (summary: string, description: string | null = null): CalendarEven
 });
 
 const settings = (pattern: string, extra: Partial<ItemSettings> = {}): ItemSettings =>
-  ({ type: 'custom', pattern, ...extra }) as ItemSettings;
+  ({ type: 'custom', pattern, ...extra });
 
 describe('filterEventByPatterns', (): void => {
   test('matches the summary', async () => {
@@ -37,7 +36,7 @@ describe('filterEventByPatterns', (): void => {
   });
 
   test('no pattern never matches', async () => {
-    expect(filterEventByPatterns({ type: 'others' } as ItemSettings, event('Paper'), true)).toBe(false);
+    expect(filterEventByPatterns({ type: 'others' }, event('Paper'), true)).toBe(false);
   });
 });
 

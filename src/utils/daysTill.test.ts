@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { daysTill } from './daysTill';
 
 describe('daysTill', (): void => {

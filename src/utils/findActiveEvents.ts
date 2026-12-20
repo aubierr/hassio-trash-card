@@ -7,11 +7,8 @@ import type { TrashCardConfig } from '../cards/trash-card/trash-card-config';
 
 interface Config {
   pattern: Required<TrashCardConfig>['pattern'];
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   filter_events: TrashCardConfig['filter_events'];
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   only_all_day_events: TrashCardConfig['only_all_day_events'];
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   match_description?: TrashCardConfig['match_description'];
 }
 

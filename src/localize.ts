@@ -39,7 +39,6 @@ const languages: Record<string, unknown> = {
   sv
 };
 
-// eslint-disable-next-line @typescript-eslint/naming-convention
 const DEFAULT_LANG = 'en';
 
 const getTranslatedString = (key: string, lang: string): string | undefined => {
@@ -56,12 +55,6 @@ export default function setupCustomlocalize (hass?: HomeAssistant): LocalizeFunc
   return function (key: string) {
     const lang = hass?.locale.language ?? DEFAULT_LANG;
 
-    let translated = getTranslatedString(key, lang);
-
-    if (!translated) {
-      translated = getTranslatedString(key, DEFAULT_LANG);
-    }
-
-    return translated ?? key;
+    return getTranslatedString(key, lang) ?? getTranslatedString(key, DEFAULT_LANG) ?? key;
   };
 }

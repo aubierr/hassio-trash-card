@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { isTodayAfter } from './isTodayAfter';
 
 describe('isTodayAfter', (): void => {

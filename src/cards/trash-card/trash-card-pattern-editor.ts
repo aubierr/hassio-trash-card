@@ -1,6 +1,4 @@
-/* eslint-disable no-underscore-dangle */
 /* eslint-disable @typescript-eslint/unbound-method */
-/* eslint-disable no-return-assign */
 import { guard } from 'lit/directives/guard.js';
 import setupCustomlocalize from '../../localize';
 import { css, html, LitElement, nothing } from 'lit';
@@ -84,7 +82,6 @@ class TrashCardPatternEditor extends LitElement {
     return html`
       <div class="settings">
       ${guard([ this.pattern ],
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     () => this.pattern!.map((settingsConfig, index) =>
       html`
           <div class="setting">
@@ -128,20 +125,19 @@ class TrashCardPatternEditor extends LitElement {
   }
 
   private editItem (ev: CustomEvent): void {
-    const { index } = (ev.currentTarget as any);
+    const { index } = ev.currentTarget as any;
 
     fireEvent(this, 'edit-pattern-item', {
       subElementConfig: {
         index,
         key: index,
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
         elementConfig: this.pattern![index]
       }
     });
   }
 
   private deleteItem (ev: CustomEvent): void {
-    const { index } = (ev.currentTarget as any);
+    const { index } = ev.currentTarget as any;
 
     fireEvent(this, 'delete-pattern-item', {
       index
@@ -149,7 +145,7 @@ class TrashCardPatternEditor extends LitElement {
   }
 
   private createItem (ev: CustomEvent): void {
-    const { index } = (ev.currentTarget as any);
+    const { index } = ev.currentTarget as any;
 
     fireEvent(this, 'create-pattern-item', {
       index
