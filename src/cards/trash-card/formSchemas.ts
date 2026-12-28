@@ -16,7 +16,7 @@ const getPatternOthersSchema = (localize: LocalizeFunc) => [
   {
     name: 'color',
     label: localize(`ui.panel.lovelace.editor.card.tile.color`),
-    selector: { ui_color: {}}
+    selector: { ui_color: {} }
   }
 ];
 
@@ -66,7 +66,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
         {
           name: 'filter_events',
           label: customLocalize(`editor.card.generic.filter_events`),
-          selector: { boolean: {}}
+          selector: { boolean: {} }
         },
         {
           name: 'drop_todayevents_from',
@@ -105,7 +105,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
           name: 'show_empty',
           label: customLocalize(`editor.form.show_empty.title`),
           helper: customLocalize(`editor.form.show_empty.helper`),
-          selector: { boolean: {}}
+          selector: { boolean: {} }
         },
         {
           name: 'refresh_rate',
@@ -218,14 +218,14 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
           [{
             name: 'hide_time_range',
             label: customLocalize(`editor.card.generic.hide_time_range`),
-            selector: { boolean: { }}
+            selector: { boolean: { } }
           }] as HaFormSchema[] :
           [],
         ...currentValues.card_style === 'card' || currentValues.card_style === 'chip' ?
           [{
             name: 'with_label',
             label: customLocalize(`editor.card.generic.with_label`),
-            selector: { boolean: {}}
+            selector: { boolean: {} }
           }] as HaFormSchema[] :
           [],
 
@@ -233,14 +233,14 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
           [{
             name: 'use_summary',
             label: customLocalize(`editor.card.generic.use_summary`),
-            selector: { boolean: {}}
+            selector: { boolean: {} }
           }] as HaFormSchema[] :
           [],
         ...currentValues.card_style === 'card' || currentValues.card_style === 'chip' ?
           [{
             name: 'event_grouping',
             label: customLocalize(`editor.card.generic.event_grouping`),
-            selector: { boolean: {}}
+            selector: { boolean: {} }
           }] as HaFormSchema[] :
           [],
         ...currentValues.card_style === 'card' || currentValues.card_style === 'chip' ?
@@ -280,8 +280,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
             }
           }
         ]
-      },
-      {
+      }, {
         type: 'grid',
         name: '',
         schema: [
@@ -325,7 +324,7 @@ const getSchema = (customLocalize: LocalizeFunc, currentValues: TrashCardConfig,
   const interactions: HaFormSchema[] = [ 'tap_action', 'hold_action', 'double_tap_action' ].map(name => ({
     name,
     label: localize(`ui.panel.lovelace.editor.card.generic.${name}`),
-    selector: { ui_action: {}}
+    selector: { ui_action: {} }
   }));
 
   const schema: HaFormSchema[] = [

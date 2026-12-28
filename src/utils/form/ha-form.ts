@@ -148,12 +148,12 @@ interface HaFormIntegerSchema extends HaFormBaseSchema {
 
 interface HaFormSelectSchema extends HaFormBaseSchema {
   type: 'select';
-  options: [string, string][];
+  options: [ string, string ][];
 }
 
 interface HaFormMultiSelectSchema extends HaFormBaseSchema {
   type: 'multi_select';
-  options: Record<string, string> | string[] | [string, string][];
+  options: Record<string, string> | string[] | [ string, string ][];
 }
 
 interface HaFormFloatSchema extends HaFormBaseSchema {

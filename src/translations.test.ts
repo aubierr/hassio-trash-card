@@ -5,9 +5,9 @@ interface Tree {
   [key: string]: string | Tree;
 }
 
-const flatten = (tree: Tree, prefix = ''): [string, string][] =>
+const flatten = (tree: Tree, prefix = ''): [ string, string ][] =>
   Object.entries(tree).flatMap(([ key, value ]) =>
-    typeof value === 'string' ? [[ `${prefix}${key}`, value ]] : flatten(value, `${prefix}${key}.`));
+    typeof value === 'string' ? [ [ `${prefix}${key}`, value ] ] : flatten(value, `${prefix}${key}.`));
 
 const directory = join(__dirname, 'translations');
 const load = (file: string) => new Map(flatten(JSON.parse(readFileSync(join(directory, file), 'utf8')) as Tree));
