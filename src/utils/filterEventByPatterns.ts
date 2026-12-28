@@ -3,7 +3,7 @@ import type { ItemSettings } from './itemSettings';
 
 const filterEventByPatterns = (
   { pattern, pattern_exact }: ItemSettings,
-  { content: { summary, description }}: CalendarEvent,
+  { content: { summary, description } }: CalendarEvent,
   matchDescription = false
 ): boolean => {
   if (!pattern) {

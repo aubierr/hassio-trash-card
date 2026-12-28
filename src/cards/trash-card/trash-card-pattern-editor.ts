@@ -46,8 +46,7 @@ class TrashCardPatternEditor extends LitElement {
 
     return html`
       <div class="settings">
-      ${guard([ this.pattern ],
-    () => this.pattern!.map((settingsConfig, index) =>
+      ${guard([ this.pattern ], () => this.pattern!.map((settingsConfig, index) =>
       html`
           <div class="setting">
             <div class="icon">

@@ -24,7 +24,7 @@ describe('eventsToItems', (): void => {
 
   test('falls back to a default others look when no others pattern is configured', async () => {
     const items = eventsToItems([ event('Bulky waste') ], {
-      pattern: [{ type: 'paper', pattern: 'paper', icon: 'mdi:newspaper', color: 'blue' }],
+      pattern: [ { type: 'paper', pattern: 'paper', icon: 'mdi:newspaper', color: 'blue' } ],
       useSummary: false
     });
 

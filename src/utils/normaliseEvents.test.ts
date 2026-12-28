@@ -55,7 +55,8 @@ describe('normaliseEvents', (): void => {
           description: null,
           location: null
         }
-      }];
+      }
+    ];
 
     expect(result).toEqual(expectedResult);
   });
